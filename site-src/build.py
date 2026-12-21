@@ -40,7 +40,7 @@ HEAD_TW = """  <link rel="preconnect" href="https://fonts.googleapis.com">
   <script src="/assets/site.js" defer></script>"""
 
 DISCLAIMER = ("Kosciusko Shoreline Pros is an independent local marketing and referral service. We are not a licensed "
-              "marine contractor, builder, snow-removal operator, or insurance provider. All project estimates, warranties, "
+              "marine contractor, builder, snow-removal operator, plumber, cleaning company, property manager, or insurance provider. All project estimates, warranties, "
               "permits (including Indiana DNR shoreline/seawall permits), licensing, and work performed are solely between "
               "the homeowner and the independent service provider selected.")
 
@@ -151,7 +151,8 @@ def lead_form(service=None, lake=None, heading="Get a free photo estimate"):
               <div><label class="mb-1 block text-sm font-medium" for="f-service">Service needed</label>
                 <select id="f-service" name="service" required class="field" data-season-sort><option value="">Choose a service</option>
                   <optgroup label="Summer shoreline work" data-season="summer">{opts("summer")}</optgroup>
-                  <optgroup label="Winter protection" data-season="winter">{opts("winter")}</optgroup></select></div>
+                  <optgroup label="Winter protection" data-season="winter">{opts("winter")}</optgroup>
+                  <optgroup label="Lake home care (year-round)" data-season="year">{opts("year")}</optgroup></select></div>
               <div><label class="mb-1 block text-sm font-medium" for="f-notes">Project notes</label><textarea id="f-notes" name="notes" rows="3" class="field"></textarea></div>
               <div><label class="mb-1 block text-sm font-medium" for="f-photo">Photo <span class="font-normal text-muted">(optional, faster quote)</span></label>
                 <input id="f-photo" data-photo type="file" accept="image/*" class="block w-full text-sm text-muted file:mr-3 file:rounded-full file:border-0 file:bg-lake file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-lakedeep">
@@ -208,7 +209,15 @@ PROVIDER = {"@type": "LocalBusiness", "@id": DOMAIN + "/#business", "name": BRAN
 # ---------------------------------------------------------------- SERVICE PAGES
 def build_service(s):
     path = f"/{s['slug']}/"
+    year_round = s["season"] == "year"
     other_season = "winter" if s["season"] == "summer" else "summer"
+    if year_round:
+        kicker = '<p class="text-xs font-semibold uppercase tracking-[0.2em] text-lake">Year-round lake home care</p>'
+        offnote = f'<p class="mt-6 max-w-xl rounded-xl border border-hairline bg-white p-4 text-sm text-ink">{e(s["offseason_note"])}</p>'
+    else:
+        kicker = (f'<p data-season-only="{s["season"]}" hidden class="text-xs font-semibold uppercase tracking-[0.2em] text-lake">In season now</p>\n'
+                  f'          <p data-season-only="{other_season}" hidden class="text-xs font-semibold uppercase tracking-[0.2em] text-lake">Booking ahead now</p>')
+        offnote = f'<p data-season-only="{other_season}" hidden class="mt-6 max-w-xl rounded-xl border border-hairline bg-white p-4 text-sm text-ink">{e(s["offseason_note"])}</p>'
     includes = "".join(f"""
           <div class="rounded-2xl border border-hairline bg-white p-6"><h3 class="display text-2xl">{e(t)}</h3><p class="mt-2 text-muted">{e(d)}</p></div>""" for t, d in s["includes"])
     costs = "".join(f"""
@@ -218,11 +227,10 @@ def build_service(s):
       {crumbs([("Home", "/"), (s["nav"].capitalize(), path)])}
       <div class="mt-6 grid items-start gap-12 lg:grid-cols-12">
         <div class="lg:col-span-7">
-          <p data-season-only="{s['season']}" hidden class="text-xs font-semibold uppercase tracking-[0.2em] text-lake">In season now</p>
-          <p data-season-only="{other_season}" hidden class="text-xs font-semibold uppercase tracking-[0.2em] text-lake">Booking ahead now</p>
+          {kicker}
           <h1 class="display mt-3 text-5xl leading-[1.0] md:text-6xl">{e(s["h1"])}</h1>
           <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">{e(s["intro"])}</p>
-          <p data-season-only="{other_season}" hidden class="mt-6 max-w-xl rounded-xl border border-hairline bg-white p-4 text-sm text-ink">{e(s["offseason_note"])}</p>
+          {offnote}
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">
             <a href="#quote" class="rounded-full bg-lake px-7 py-4 text-center font-semibold text-white hover:bg-lakedeep">Get a Fast Photo Estimate</a>
             <a href="tel:{PHONE_TEL}" class="rounded-full border border-hairline bg-white px-7 py-4 text-center font-semibold tabular-nums hover:border-lake">Call {PHONE_DISPLAY}</a>
@@ -293,7 +301,7 @@ def build_lake(l):
       <div class="mt-6 grid items-start gap-12 lg:grid-cols-12">
         <div class="lg:col-span-7">
           <p class="text-xs font-semibold uppercase tracking-[0.2em] text-lake">{e(l['name'])} · {e(l['towns'])}</p>
-          <h1 class="display mt-3 text-5xl leading-[1.0] md:text-6xl">{e(l['name'])} seawall, pier and winter lake-house services</h1>
+          <h1 class="display mt-3 text-5xl leading-[1.0] md:text-6xl">{e(l['name'])} seawall, pier and lake home services</h1>
           <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">{e(l['intro'])}</p>
           <h2 class="mt-10 text-xs font-semibold uppercase tracking-[0.2em] text-lake">Local notes</h2>
           <ul class="mt-3 max-w-xl space-y-3 text-ink">{notes}</ul>
@@ -305,10 +313,12 @@ def build_lake(l):
     </section>
 
     <section class="mx-auto max-w-6xl px-4 pb-14">
-      <div class="grid gap-10 md:grid-cols-2">
+      <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
         <div><h2 class="display text-3xl">Summer shoreline work</h2><div class="mt-5 grid gap-3">{svc_cards("summer")}
         </div></div>
         <div><h2 class="display text-3xl">Winter protection</h2><div class="mt-5 grid gap-3">{svc_cards("winter")}
+        </div></div>
+        <div><h2 class="display text-3xl">Lake home care</h2><div class="mt-5 grid gap-3">{svc_cards("year")}
         </div></div>
       </div>
       <h2 class="display mt-14 text-2xl">Other lakes we cover</h2>
@@ -323,8 +333,8 @@ def build_lake(l):
         faq_schema(faqs),
         crumbs_schema([("Home", "/"), (l["name"], path)]),
     ]
-    page(path, f"{l['name']} Seawall, Pier, Shrink-Wrap & Snow Removal | {BRAND}",
-         f"Seawall repair, piers, boat lifts, winterization, snow removal and home watch on {l['name']}. Get matched with one vetted local pro. Free photo estimate.",
+    page(path, f"{l['name']} Seawall, Pier & Lake Home Services | {BRAND}",
+         f"Seawall repair, piers, boat lifts, house opening and closing, rental cleaning, winterization and home watch on {l['name']}. Get matched with one vetted local pro. Free photo estimate.",
          body, schema)
 
 
@@ -339,7 +349,7 @@ def prose(title, h1, inner, path, meta, noindex=False):
 
 def build_how_it_works():
     prose(f"How It Works | {BRAND}", "How it works",
-          f"""<p>{BRAND} connects lakefront homeowners in Kosciusko County with one vetted, independent local provider for the work they need: seawalls, piers, boat lifts, winterization, snow removal and home watch.</p>
+          f"""<p>{BRAND} connects lakefront homeowners in Kosciusko County with one vetted, independent local provider for the work they need: seawalls, piers, boat lifts, winterization, snow removal, home watch, house opening and closing, rental cleaning and other lake home care.</p>
           <h2>For homeowners</h2>
           <p><strong>1. Tell us what you need.</strong> Pick your lake and service, add a photo if you have one, and send it. Or call {PHONE_DISPLAY}.</p>
           <p><strong>2. One provider gets it.</strong> We send your request to a single local provider who covers your lake and that service. We never sell your number to a list.</p>
@@ -355,13 +365,13 @@ def build_contractors():
     body = f"""    <section class="mx-auto max-w-6xl px-4 pb-14 pt-12 md:pb-20 md:pt-20">
       <div class="grid items-start gap-12 lg:grid-cols-12">
         <div class="lg:col-span-7">
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-lake">For marine, snow and property-care contractors</p>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-lake">For marine contractors, caretakers, cleaners and home-service pros</p>
           <h1 class="display mt-3 text-5xl leading-[1.0] md:text-6xl">Exclusive lakefront calls on your lakes. Nobody else gets them.</h1>
-          <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">Homeowners on Wawasee, Syracuse, Tippecanoe, Webster, Chapman and Winona find us when they need a seawall, a pier, a lift, shrink-wrap or snow removal. We send each request to one contractor only: the one who holds that lake and service.</p>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">Homeowners on Wawasee, Syracuse, Tippecanoe, Webster, Dewart, the Barbee chain and the rest of the county's lakes find us when they need a seawall, a pier, a lift, a house opened or closed, a rental cleaned or a winter check. We send each request to one contractor only: the one who holds that lake and service.</p>
           <ul class="mt-8 max-w-xl space-y-4">
             <li class="rounded-2xl border border-hairline bg-white p-5"><p class="font-medium">Pre-qualified calls and photo quotes</p><p class="mt-1 text-sm text-muted">Lake, service, notes and a photo arrive by email (and text, if you want) before you call back.</p></li>
             <li class="rounded-2xl border border-hairline bg-white p-5"><p class="font-medium">Exclusive by lake and service</p><p class="mt-1 text-sm text-muted">One contractor per territory. No bidding against four other crews for the same homeowner.</p></li>
-            <li class="rounded-2xl border border-hairline bg-white p-5"><p class="font-medium">Both seasons</p><p class="mt-1 text-sm text-muted">Seawall, pier and lift work in summer. Shrink-wrap, storage, snow and home watch in winter, plus spring pre-bookings.</p></li>
+            <li class="rounded-2xl border border-hairline bg-white p-5"><p class="font-medium">Both seasons</p><p class="mt-1 text-sm text-muted">Seawall, pier and lift work in summer. Shrink-wrap, storage, snow and home watch in winter. House opening and closing, rental cleaning, hot tub, septic and pest work all year.</p></li>
             <li class="rounded-2xl border border-hairline bg-white p-5"><p class="font-medium">Simple terms</p><p class="mt-1 text-sm text-muted">Flat monthly territory fee or pay per lead. Month to month. Ask what's open on your lake.</p></li>
           </ul>
         </div>
@@ -390,7 +400,7 @@ def build_contractors():
       </div>
     </section>"""
     page("/for-contractors/", f"Exclusive Lakefront Leads for Contractors | {BRAND}",
-         "Exclusive, pre-qualified seawall, pier, boat lift, winterization and snow removal calls on Kosciusko County lakes. One contractor per lake and service.", body)
+         "Exclusive, pre-qualified seawall, pier, boat lift, winterization, lake house opening and closing, and rental cleaning calls on Kosciusko County lakes. One provider per lake and service.", body)
 
 
 def build_legal():

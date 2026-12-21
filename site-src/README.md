@@ -7,8 +7,10 @@ site/
   index.html                          homepage (hand-edited: season toggle, estimate preview)
   assets/site.js                      shared form + photo + season code. APPS_SCRIPT_URL lives here
   seawall-repair/ piers-docks-boat-lifts/ winterization-shrink-wrap-storage/
-  lakefront-snow-removal/ winter-home-watch/            5 permanent service pages
-  lakes/{lake-wawasee,syracuse-lake,tippecanoe-lake,webster-lake,chapman-lake,winona-lake}/
+  lakefront-snow-removal/ winter-home-watch/            permanent service pages
+  lake-house-opening-closing/ vacation-rental-cleaning/ lake-home-maintenance/   year-round lake home care
+  lakes/{lake-wawasee,syracuse-lake,tippecanoe-lake,webster-lake,chapman-lake,winona-lake,
+         dewart-lake,barbee-lakes,james-lake,oswego-lake,pike-lake,center-lake}/
   how-it-works/ for-contractors/ privacy/ terms/ 404.html
   sitemap.xml robots.txt
 ```

@@ -11,11 +11,16 @@ FORM_SERVICES = {
                ("boat-lift", "Boat Lift Service"), ("rip-rap", "Rip-Rap / Erosion")],
     "winter": [("winterization", "Boat Winterization / Storage"), ("snow-removal", "Snow Removal"),
                ("home-watch", "Winter Home Watch"), ("spring-prebook", "Spring Pier / Seawall Pre-Book")],
+    "year":   [("open-close", "Lake House Opening / Closing"), ("rental-cleaning", "Vacation Rental Cleaning"),
+               ("hot-tub", "Hot Tub Service"), ("septic", "Septic Pumping / Inspection"), ("pest-control", "Pest Control")],
 }
 
 LAKE_OPTIONS = [("lake-wawasee", "Lake Wawasee"), ("syracuse-lake", "Syracuse Lake"),
                 ("tippecanoe-lake", "Tippecanoe Lake"), ("webster-lake", "Webster Lake"),
                 ("chapman-lake", "Chapman Lake"), ("winona-lake", "Winona Lake"),
+                ("dewart-lake", "Dewart Lake"), ("barbee-lakes", "Barbee Lakes chain"),
+                ("james-lake", "James Lake"), ("oswego-lake", "Oswego Lake"),
+                ("pike-lake", "Pike Lake"), ("center-lake", "Center Lake"),
                 ("other-kosciusko", "Other")]
 
 # ---------------------------------------------------------------- SERVICES
@@ -60,7 +65,7 @@ SERVICES = [
         "title": "Pier, Dock & Boat Lift Installation in Kosciusko County, IN",
         "h1": "Piers, docks and boat lifts, installed by crews who know your lake",
         "meta": "Seasonal pier install and removal, new aluminum piers, and hydraulic boat lifts on Kosciusko County lakes. One vetted local marine pro per request.",
-        "intro": "Spring install, fall removal, a new aluminum pier or a hydraulic lift that actually fits your water depth. Tell us what you have and what you want, and one local marine crew calls you back.",
+        "intro": "A new aluminum pier, a wood-to-aluminum conversion, or a hydraulic lift that actually fits your water depth. Tell us what you have and what you want, and one local marine crew calls you back. Need seasonal install or removal? Ask early: most crews put their own pier and lift buyers first.",
         "offseason_note": "Spring pier and lift installs book up months ahead. Get your spot now and the crew will have you in the water after ice-out.",
         "includes": [
             ("Seasonal install and removal", "Spring put-in and fall take-out for piers, lifts and canopies."),
@@ -117,7 +122,7 @@ SERVICES = [
         "title": "Lakefront Snow Removal for Lake Homes | Kosciusko County, IN",
         "h1": "Arrival-ready snow removal for your lake house",
         "meta": "Driveway and walkway plowing for weekend and seasonal lake homes on Wawasee, Syracuse, Tippecanoe, Webster, Chapman and Winona. Matched with one local snow provider.",
-        "intro": "Pull in Friday night to a cleared drive and walk instead of shoveling in the dark. Tell us your arrival days and one local snow provider sets you up for per-push or seasonal service.",
+        "intro": "Pull in Friday night to a cleared drive and walk instead of shoveling in the dark. Tell us your arrival days and one local provider sets you up for per-push or seasonal service. Many owners pair it with home watch so one person checks the house and clears the drive.",
         "offseason_note": "Snow providers set their routes in the fall. Get on a route before the first snow so you are not waiting behind year-round customers.",
         "includes": [
             ("Driveway plowing", "Per-push or seasonal contracts."),
@@ -162,6 +167,94 @@ SERVICES = [
              "Many insurers expect regular checks while a home is vacant. Ask your insurance agent what your policy requires, then pick a plan that matches it."),
             ("Is home watch the same as a security system?",
              "No. A person walks through and sees what sensors miss, like a slow leak or a frozen line. Many owners use both."),
+        ],
+    },
+    {
+        "slug": "lake-house-opening-closing",
+        "form_service": "open-close",
+        "season": "year",
+        "nav": "Lake house opening & closing",
+        "title": "Lake House Opening & Closing Service | Kosciusko County, IN",
+        "h1": "Lake house opening and closing, done before you get there",
+        "meta": "Spring opening and fall closing for second homes on Wawasee, Tippecanoe, Webster, Dewart, Barbee and other Kosciusko County lakes: water on and off, plumbing blowout, furnace check. One local pro per request.",
+        "intro": "Shutting a lake house down right in the fall is what keeps the pipes from splitting in February. Opening it right in spring means the water runs, the fridge is cold and the furniture is out when you pull in. Tell us your dates and one local caretaker or plumber handles it.",
+        "offseason_note": "Closing dates fill in October and opening dates fill in April. Book now to get the weekend you want.",
+        "includes": [
+            ("Fall closing", "Water off, lines blown out or drained, antifreeze in traps, water heater and appliances shut down."),
+            ("Spring opening", "Water back on, leak check, water heater lit, appliances and HVAC started."),
+            ("Outdoor shutdown and setup", "Hoses, sprinklers, patio furniture, grills and kayaks put away or set back out."),
+            ("Arrival-ready touches", "Heat or AC set, lights on, a quick clean and a stocked fridge if you ask."),
+        ],
+        "costs": [
+            ("Fall closing (typical lake home)", "$200–$600"),
+            ("Spring opening", "$200–$500"),
+            ("Open + close package", "Quoted per home"),
+        ],
+        "cost_note": "Price depends on the size of the house, the plumbing (well, sewer or septic), and how much outdoor setup you want.",
+        "faqs": [
+            ("When should I close my lake house in northern Indiana?",
+             "Before the first hard freeze, which is often in late October or November. If you still come up on winter weekends, ask about a partial close with heat left on and a home-watch plan."),
+            ("Do I need a plumber to winterize the house?",
+             "Not always, but you need someone who knows how to drain and blow out the lines on your system. The provider you are matched with does this regularly."),
+            ("Can the same person check on the house over the winter?",
+             "Often, yes. Many caretakers who close homes also offer home watch. Mention it in your notes."),
+        ],
+    },
+    {
+        "slug": "vacation-rental-cleaning",
+        "form_service": "rental-cleaning",
+        "season": "year",
+        "nav": "Vacation rental cleaning",
+        "title": "Vacation Rental & Lake House Cleaning | Kosciusko County, IN",
+        "h1": "Turnover cleaning for lake rentals and second homes",
+        "meta": "Airbnb and VRBO turnover cleaning, linens and restocking for lake homes on Wawasee, Syracuse, Tippecanoe, Webster and other Kosciusko County lakes. Matched with one local cleaner.",
+        "intro": "A Saturday checkout and a Saturday check-in leave a few hours to get the house guest-ready. Tell us your calendar and one local cleaner who handles lake rentals sets up a turnover routine with you.",
+        "offseason_note": "Summer weekends book up early with local cleaners. Lock in your turnover schedule before Memorial Day.",
+        "includes": [
+            ("Turnover cleaning", "Full clean between guests, with photos when it's done."),
+            ("Linens and laundry", "Beds made, towels swapped, laundry done on site or taken out."),
+            ("Restocking", "Paper goods, soap, coffee and the small things guests notice."),
+            ("Owner arrival cleans", "Deep clean before you come up, or after a busy holiday week."),
+        ],
+        "costs": [
+            ("Turnover clean (3–4 bedroom)", "$150–$350"),
+            ("Deep clean / season start", "$300–$700"),
+        ],
+        "cost_note": "Price depends on bedrooms, bathrooms, laundry and how tight the turnover window is.",
+        "faqs": [
+            ("Can a cleaner work off my Airbnb or VRBO calendar?",
+             "Many do. Tell the cleaner how you manage bookings and they will tell you how they schedule."),
+            ("Do you manage my rental?",
+             "No. We only connect you with an independent cleaner. Bookings, guests and rental rules stay with you or your manager."),
+        ],
+    },
+    {
+        "slug": "lake-home-maintenance",
+        "form_service": None,
+        "season": "year",
+        "nav": "Hot tub, septic & pest",
+        "title": "Hot Tub Service, Septic Pumping & Pest Control for Lake Homes | Kosciusko County, IN",
+        "h1": "Hot tub, septic and pest service for lake homes",
+        "meta": "Hot tub service and winterizing, septic pumping and inspections, and pest control for lake homes and cottages in Kosciusko County. Matched with one local provider.",
+        "intro": "Lake homes that sit empty part of the year have their own problems: a hot tub nobody checked, a septic tank nobody remembers pumping, and mice that move in once you leave. Pick what you need and one local provider calls you back.",
+        "offseason_note": "Spring is the busy season for septic pumping and hot tub start-ups. Book now for an April slot.",
+        "includes": [
+            ("Hot tub service", "Spring start-up, fall winterizing, water care and repairs."),
+            ("Septic pumping and inspection", "Routine pumping, inspections for a sale, and riser installs, for homes not on sewer."),
+            ("Pest control", "Mice, spiders, wasps and boxelder bugs, with plans timed to your open and close dates."),
+            ("Before-you-arrive visits", "Get the tub hot and the bugs gone before your first weekend."),
+        ],
+        "costs": [
+            ("Hot tub start-up or winterize", "$150–$350"),
+            ("Septic pumping", "$300–$600"),
+            ("Pest control plan", "$40–$80 / visit"),
+        ],
+        "cost_note": "Price depends on tub size, tank size and access, and how many pest visits you want.",
+        "faqs": [
+            ("Is my lake home on sewer or septic?",
+             "Many homes around the bigger lakes are on a regional sewer system, but plenty of cottages and homes on smaller lakes still use septic. Your property tax bill or the county health department can tell you."),
+            ("Should I winterize a hot tub I don't use in winter?",
+             "Yes, if the power or heat could go off while you're away. A frozen tub can crack its plumbing and pump."),
         ],
     },
 ]
@@ -221,6 +314,60 @@ LAKES = [
         "notes": [
             "Many homes here are lived in year-round. Snow providers can often fit you into an existing route.",
             "Public parks and trails along the shore can affect equipment access. Mention them if they border your lot.",
+        ],
+    },
+    {
+        "slug": "dewart-lake", "form_lake": "dewart-lake", "name": "Dewart Lake", "short": "Dewart",
+        "towns": "south of Syracuse",
+        "intro": "Dewart Lake is a 551-acre natural lake about three miles south of Syracuse. Nearly the whole shoreline is homes, so it has the same needs as the big lakes without the summer crowds: seawall upkeep, pier and lift work, and someone checking the cottage in winter.",
+        "notes": [
+            "Dewart is deep in spots (over 80 feet), so tell the pier or lift crew your water depth if you know it.",
+            "Many Syracuse-area crews cover Dewart along with Wawasee. Mention Dewart so we route you to one who does.",
+        ],
+    },
+    {
+        "slug": "barbee-lakes", "form_lake": "barbee-lakes", "name": "Barbee Lakes chain", "short": "Barbee",
+        "towns": "between Warsaw and North Webster, off SR 13",
+        "intro": "The Barbee chain links Big Barbee, Little Barbee, Sechrist, Kuhn, Banning, Irish, Sawmill and smaller lakes, with roughly 2,300 homes along the shore. Lots of cottages, lots of channels and plenty of weekenders.",
+        "notes": [
+            "Tell us which lake in the chain you are on. Channels and narrow lots change what equipment can get in.",
+            "Older cottages here are prone to frozen lines. A proper fall closing or home watch is worth it.",
+        ],
+    },
+    {
+        "slug": "james-lake", "form_lake": "james-lake", "name": "James Lake", "short": "James",
+        "towns": "North Webster and the Tippecanoe chain",
+        "intro": "James Lake is a 278-acre lake on the Tippecanoe chain, where the Tippecanoe River comes in before it flows into Lake Tippecanoe. It is deep (over 60 feet), quieter than the main lake, and served by many of the same marine crews.",
+        "notes": [
+            "Crews who work Tippecanoe usually cover James too. Mention James so they plan the right access.",
+            "Deep water near shore affects pier and lift choices. Include your depth if you know it.",
+        ],
+    },
+    {
+        "slug": "oswego-lake", "form_lake": "oswego-lake", "name": "Oswego Lake", "short": "Oswego",
+        "towns": "Leesburg and the Tippecanoe chain",
+        "intro": "Oswego Lake is a 78-acre lake at the downstream end of the Tippecanoe chain, where water leaves Lake Tippecanoe and heads south as the Tippecanoe River. It is small and connected, so most jobs get scheduled alongside work on Tippy.",
+        "notes": [
+            "Say Oswego, not just Tippecanoe, so the crew knows where to launch.",
+            "Moving water at the outlet can be hard on seawalls and piers. Send a photo of the whole frontage.",
+        ],
+    },
+    {
+        "slug": "pike-lake", "form_lake": "pike-lake", "name": "Pike Lake", "short": "Pike",
+        "towns": "the north side of Warsaw",
+        "intro": "Pike Lake is a 228-acre lake on the north side of Warsaw, with year-round homes, channel lots and a public beach and boat ramp. Being in town means quick response for snow, cleaning and home service calls.",
+        "notes": [
+            "Many homes here are on channels. Mention it if you are, since it affects barge access for seawall and pier work.",
+            "In-town lots often have tight access. Note driveway width and any overhead lines.",
+        ],
+    },
+    {
+        "slug": "center-lake", "form_lake": "center-lake", "name": "Center Lake", "short": "Center",
+        "towns": "downtown Warsaw",
+        "intro": "Center Lake is a 120-acre spring-fed lake a short walk from downtown Warsaw, with Central Park and its beach on the shore. Most private frontage is year-round homes, so routine home services are as common as shoreline work.",
+        "notes": [
+            "Public park land along part of the shore can limit equipment access. Mention it if it borders your lot.",
+            "City location means providers can usually fit you into an existing route.",
         ],
     },
 ]

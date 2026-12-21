@@ -43,7 +43,13 @@ const SERVICES = {
   'winterization':  { label: 'Boat Winterization / Storage',   aliases: ['winterization', 'boat winterization', 'winterize', 'shrink-wrap', 'shrink wrap', 'storage', 'boat storage', 'heated storage', 'cold storage'] },
   'snow-removal':   { label: 'Snow Removal',                   aliases: ['snow', 'snow plowing', 'plowing', 'lakefront snow removal'] },
   'home-watch':     { label: 'Winter Home Watch',              aliases: ['home watch', 'house watch', 'vacant home watch', 'vacant home checks'] },
-  'spring-prebook': { label: 'Spring Pier / Seawall Pre-Book', aliases: ['pre-book', 'prebook', 'pre-booking', 'spring pre-book', 'spring prebook'] }
+  'spring-prebook': { label: 'Spring Pier / Seawall Pre-Book', aliases: ['pre-book', 'prebook', 'pre-booking', 'spring pre-book', 'spring prebook'] },
+  // Year-round lake home care (partners usually set Active_Season = Year-Round)
+  'open-close':      { label: 'Lake House Opening / Closing',   aliases: ['opening', 'closing', 'open close', 'opening closing', 'house opening', 'house closing', 'lake house opening closing', 'plumbing winterization', 'house winterization'] },
+  'rental-cleaning': { label: 'Vacation Rental Cleaning',       aliases: ['cleaning', 'turnover', 'turnover cleaning', 'rental cleaning', 'airbnb cleaning', 'vacation rental cleaning', 'house cleaning'] },
+  'hot-tub':         { label: 'Hot Tub Service',                aliases: ['hot tub', 'hot tubs', 'spa', 'spa service', 'hot tub service'] },
+  'septic':          { label: 'Septic Pumping / Inspection',    aliases: ['septic', 'septic pumping', 'septic inspection', 'septic service'] },
+  'pest-control':    { label: 'Pest Control',                   aliases: ['pest', 'pests', 'pest control', 'exterminator'] }
 };
 
 // Canonical lakes (keys match the permanent /lakes/ URLs). "all" in a partner cell = whole county.
@@ -54,6 +60,12 @@ const LAKES = {
   'webster-lake':    { label: 'Webster Lake',    aliases: ['webster'] },
   'chapman-lake':    { label: 'Chapman Lake',    aliases: ['chapman', 'big chapman', 'little chapman'] },
   'winona-lake':     { label: 'Winona Lake',     aliases: ['winona'] },
+  'dewart-lake':     { label: 'Dewart Lake',     aliases: ['dewart'] },
+  'barbee-lakes':    { label: 'Barbee Lakes chain', aliases: ['barbee', 'barbee lake', 'barbee chain', 'big barbee', 'little barbee', 'sechrist', 'kuhn', 'banning', 'irish lake', 'sawmill', 'shoe lake'] },
+  'james-lake':      { label: 'James Lake',      aliases: ['james', 'lake james'] },
+  'oswego-lake':     { label: 'Oswego Lake',     aliases: ['oswego'] },
+  'pike-lake':       { label: 'Pike Lake',       aliases: ['pike', 'little pike'] },
+  'center-lake':     { label: 'Center Lake',     aliases: ['center'] },
   'other-kosciusko': { label: 'Other',           aliases: ['other lake', 'other kosciusko county lake'] }
 };
 
