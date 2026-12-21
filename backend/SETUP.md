@@ -24,9 +24,9 @@ Files:
 
 ## 3. Filling in the Partners tab
 - **Services:** list them separated by commas. You can use keys or plain names:
-  `seawall, pier-dock, boat-lift, rip-rap, winterization, snow-removal, home-watch, spring-prebook`, or `all`
+  `seawall, pier-dock, boat-lift, rip-rap, winterization, snow-removal, home-watch, spring-prebook, open-close, rental-cleaning, hot-tub, septic, pest-control`, or `all`. Year-round providers (cleaners, caretakers, septic, pest) should use `Year-Round` in Active_Season.
 - **Lakes:** list them separated by commas. You can use keys or plain names, such as "Wawasee, Tippecanoe":
-  `lake-wawasee, syracuse-lake, tippecanoe-lake, webster-lake, chapman-lake, winona-lake, other-kosciusko`, or `all`
+  `lake-wawasee, syracuse-lake, tippecanoe-lake, webster-lake, chapman-lake, winona-lake, dewart-lake, barbee-lakes, james-lake, oswego-lake, pike-lake, center-lake, other-kosciusko`, or `all`
 - Lake names must match in full, so "Tippecanoe" will not match "Little Tippecanoe."
 - A lead goes to a partner only when all of these are true: Status is `Active`, Active_Season is `Year-Round` or the current season, and both the service and the lake are in that partner's cells.
 - **Each lead goes to one partner only.** If several partners match, the one with the fewest leads this month gets it. Ties go to whoever is listed higher on the tab.
