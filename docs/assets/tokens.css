@@ -1,39 +1,43 @@
-/* CedarTide semantic design tokens · palette "Glacial Dusk" (mist stone, charcoal-navy, burnished copper).
+/* CedarTide semantic design tokens · palette "Sun-Faded Cabin & Lake" (oatmeal, slate-indigo, ochre, sage).
    Components consume ONLY these custom properties; raw hex values live here and nowhere else.
-   Contrast (WCAG) on --surface-paper #E6EAEC:
-     --ink-primary 13.3:1 · --ink-secondary 8.0:1 · --ink-muted 5.2:1 · --accent-secondary 5.2:1 (AA text)
-     --accent-copper 3.9:1: large display type and graphics only (AA-large)
-   On --surface-ink-band #18222B: --ink-inverse 13.3:1 · --accent-copper-on-dark 5.6:1 */
+   Contrast (WCAG) on --surface-paper #EFE9DC:
+     --ink-primary 11.2:1 · --ink-secondary 7.3:1 · --ink-muted 5.3:1 · --accent-secondary 5.6:1 · --accent-sage-ink 5.5:1 (AA text)
+     --accent-ochre-display 3.5:1 and --accent-sage 4.2:1: large type, borders and graphics only
+     --accent-ochre 2.4:1: decorative fills only, never text
+   On --surface-ink-band #1F303D: --ink-inverse 11.2:1 · --accent-ochre-on-dark 6.4:1 */
 :root {
   /* Surfaces */
-  --surface-paper: #E6EAEC;
-  --surface-elevated: #FFFFFF;
-  --surface-water-tint: #D9DFE2;
-  --surface-ink-band: #18222B;
+  --surface-paper: #EFE9DC;
+  --surface-elevated: #FFFDF8;
+  --surface-water-tint: #E0DECF;
+  --surface-ink-band: #1F303D;
 
   /* Ink */
-  --ink-primary: #18222B;
-  --ink-secondary: #3A4652;
-  --ink-muted: #56616C;
-  --ink-inverse: #E6EAEC;
+  --ink-primary: #1F303D;
+  --ink-secondary: #3D4C57;
+  --ink-muted: #55606A;
+  --ink-inverse: #EFE9DC;
 
   /* Borders & accents */
-  --rule-hairline: #CDD3D7;
-  --rule-strong: #A9B2B8;
-  --accent-primary: #18222B;
-  --accent-primary-press: #0E151B;
-  --accent-secondary: #984A2E;        /* copper, text-safe */
-  --accent-copper: #B45A3C;           /* burnished copper, large type + graphics */
-  --accent-copper-on-dark: #D9825F;   /* copper on charcoal bands */
-  --status-ready: #2F6B4F;
+  --rule-hairline: #D8D0BE;
+  --rule-strong: #B3AA95;
+  --accent-primary: #1F303D;
+  --accent-primary-press: #15222C;
+  --accent-secondary: #7D5210;        /* ochre, text-safe */
+  --accent-ochre: #C88A2B;            /* marigold, decorative fills */
+  --accent-ochre-display: #A86F1B;    /* large type and control borders */
+  --accent-ochre-on-dark: #E0A84A;    /* on slate-indigo bands */
+  --accent-sage: #5D7363;             /* fills and large type */
+  --accent-sage-ink: #4C6152;         /* sage, text-safe */
+  --status-ready: #4C6152;
   --status-error: #A1271B;
 
   /* Radii & elevation */
   --radius-none: 0;
   --radius-control: 999px;
   --radius-field: 6px;
-  --shadow-detent: inset 0 1px 0 rgba(255,255,255,.18), 0 1px 0 rgba(15,23,42,.10);
-  --shadow-detent-pressed: inset 0 2px 3px rgba(15,23,42,.22);
+  --shadow-detent: inset 0 1px 0 rgba(255,255,255,.18), 0 1px 0 rgba(31,48,61,.10);
+  --shadow-detent-pressed: inset 0 2px 3px rgba(31,48,61,.22);
 
   /* Type */
   --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
