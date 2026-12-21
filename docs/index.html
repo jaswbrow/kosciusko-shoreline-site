@@ -15,11 +15,13 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62,900;100,400;100,500;100,600;100,700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="./assets/hero-lakehouse.webp" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="./assets/tokens.css">
   <link rel="stylesheet" href="./assets/home.css">
   <script src="./assets/site.js" defer></script>
   <script src="./assets/home.js" defer></script>
+  <script src="./assets/hero.js" defer></script>
 
   <!-- LocalBusiness schema. Service-area business: no street address published. -->
   <script type="application/ld+json">
@@ -96,71 +98,56 @@
 <body>
   <a class="skip" href="#request">Skip to the request form</a>
 
-  <!-- ============ MASTHEAD ============ -->
-  <header class="masthead">
-    <div class="wrap">
-      <a href="./" class="wordmark" aria-label="CedarTide home"><b>CedarTide</b><span class="area-pill">Kosciusko County lakes · IN</span></a>
-      <div class="mast-actions">
-        <a href="tel:+15743957859" class="btn btn-ghost btn-sm btn-phone num" aria-label="Call (574) 395-7859">(574) 395-7859</a>
-        <a href="#estimator" class="btn btn-primary btn-sm">Estimate<span class="hide-sm">&nbsp;your season</span></a>
-      </div>
-    </div>
+  <!-- ============ THE DOCK: the page's only navigation ============ -->
+  <header class="dock">
+    <a href="./" class="dock-brand" aria-label="CedarTide home">CedarTide</a>
+    <nav aria-label="On this page">
+      <a href="#seasons">Seasons</a>
+      <a href="#estimator">Estimator</a>
+      <a href="#lakes">Lakes</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a href="tel:+15743957859" class="dock-phone num" aria-label="Call (574) 395-7859">(574) 395-7859</a>
+    <a href="#request" class="btn btn-primary">Get a quote</a>
   </header>
-
-  <!-- ============ STICKY INDEX RAIL (desktop) ============ -->
-  <nav class="rail" aria-label="On this page">
-    <ol>
-      <li><a href="#overview"><span>01</span>Overview</a></li>
-      <li><a href="#seasons"><span>02</span>Seasons</a></li>
-      <li><a href="#estimator"><span>03</span>Estimator</a></li>
-      <li><a href="#field-notes"><span>04</span>Field Notes</a></li>
-      <li><a href="#request"><span>05</span>Request Care</a></li>
-    </ol>
-  </nav>
 
   <main>
     <!-- ============ 01 HERO ============ -->
     <section id="overview" class="hero" aria-labelledby="hero-h">
-      <div class="wrap with-rail hero-grid">
-        <div class="has-annot">
-          <p class="eyebrow">Seasonal lake home care · matched locally</p>
-          <h1 id="hero-h" class="display kinetic">Your lake house, ready <em>every</em> season you are.</h1>
-          <p class="lede">Weekend owner from Indy, Chicago or Fort Wayne? Tell us your lake and what the place needs. We match you with one vetted local pro for docks, boats, opening and closing, and winter checks. One call back, not ten.</p>
+      <div class="poster">
+        <h1 id="hero-h">
+          <span class="line"><span style="--em:3.06">Your lake</span> <span style="--em:2.237">house,</span></span>
+          <span class="line line-2"><span>ready</span> <span>all year.</span></span>
+        </h1>
+        <div class="hero-model">
+          <img src="./assets/hero-lakehouse.webp" width="1500" height="1200" fetchpriority="high" alt="Scale model of a lake house with a stone seawall, a pier and a pontoon boat, in low sun">
+        </div>
+      </div>
+      <dl class="specs">
+        <div><dt>Where</dt><dd><b class="num">12</b> lakes in Kosciusko County, Indiana</dd></div>
+        <div><dt>What</dt><dd><b class="num">8</b> services, seawalls to snow</dd></div>
+        <div><dt>Who calls</dt><dd><b class="num">1</b> local pro per request, not ten</dd></div>
+        <div><dt>Your cost</dt><dd><b class="num">$0</b> to ask. The pro sets the price</dd></div>
+      </dl>
+      <button type="button" class="motion-toggle" hidden>Pause motion</button>
+    </section>
+
+    <section class="intro" aria-label="What CedarTide does">
+      <div class="wrap">
+        <p class="lede">Weekend owner from Indy, Chicago or Fort Wayne? Tell us your lake and what the place needs. We match you with one vetted local pro for docks, boats, opening and closing, and winter checks.</p>
+        <div>
           <div class="hero-actions">
-            <a href="#estimator" class="btn btn-primary magnetic">Estimate Your Season</a>
-            <a href="#seasons" class="btn btn-ghost">Inspect Scope</a>
+            <a href="#estimator" class="btn btn-primary">Estimate your season</a>
+            <a href="#request" class="btn btn-ghost">Send a request</a>
           </div>
-          <dl class="hero-ledger">
-            <div><dt>Lakes covered</dt><dd class="num">12</dd></div>
-            <div><dt>Pros per request</dt><dd class="num">1</dd></div>
-            <div><dt>Cost to owners</dt><dd class="num">$0</dd></div>
-          </dl>
           <p class="annot"><b>Note</b>CedarTide is a referral service. The pro you're matched with quotes, schedules and does the work.</p>
         </div>
-        <figure class="figure reveal">
-          <div class="media-slot" role="img" aria-label="Schematic contour drawing of a glacial lake">
-            <svg class="contours" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-              <rect width="400" height="500" fill="var(--surface-ink-band)"/>
-              <g class="c-line" fill="none" stroke-width="1.1">
-                <path opacity=".9"  d="M60 120 C120 40 300 50 340 150 C380 250 330 400 220 430 C110 460 30 380 40 270 C45 200 30 170 60 120Z"/>
-                <path opacity=".75" d="M85 140 C135 75 285 85 315 165 C345 250 305 375 215 400 C125 425 62 360 68 270 C72 210 62 180 85 140Z"/>
-                <path opacity=".6"  d="M110 160 C150 110 268 118 290 180 C312 250 282 350 210 370 C140 390 94 340 98 272 C101 222 92 195 110 160Z"/>
-                <path opacity=".45" d="M135 182 C165 148 250 152 265 198 C282 252 258 322 205 338 C155 352 125 318 128 272 C130 236 122 210 135 182Z"/>
-                <path opacity=".35" d="M160 205 C180 186 232 188 240 216 C250 252 234 296 200 306 C170 314 152 292 154 264 C156 242 150 224 160 205Z"/>
-                <path opacity=".25" d="M182 232 C192 222 214 224 218 240 C223 260 214 278 198 282 C185 285 177 274 178 260 C179 250 176 240 182 232Z"/>
-              </g>
-              <g class="c-dot"><circle cx="318" cy="128" r="3"/><circle cx="72" cy="318" r="3"/><circle cx="236" cy="420" r="3"/></g>
-              <g class="c-label" font-family="Inter, sans-serif" font-size="10"><text x="326" y="124">pier</text><text x="80" y="314">cove</text><text x="244" y="416">seawall</text></g>
-            </svg>
-          </div>
-          <figcaption class="figcap"><span>Fig. 01 · Glacial lake, schematic contours</span><span class="num">Kosciusko County, IN · 12 lakes</span></figcaption>
-        </figure>
       </div>
     </section>
 
     <!-- ============ TELEMETRY BAND ============ -->
     <section class="telemetry" aria-label="Lake calendar at a glance">
-      <dl class="wrap with-rail" style="margin:0">
+      <dl class="wrap" style="margin:0">
         <div><dt>Typical ice-out</dt><dd class="num">Late Mar–mid Apr</dd></div>
         <div><dt>Spring install target</dt><dd class="num">By Memorial Day</dd></div>
         <div><dt>Winterization fills</dt><dd class="num">Mid-Sep–Oct</dd></div>
@@ -170,9 +157,9 @@
 
     <!-- ============ 02 SEASONAL READINESS LEDGER ============ -->
     <section id="seasons" class="section band-split band-tint" aria-labelledby="seasons-h">
-      <div class="wrap with-rail">
-        <div class="section-head reveal">
-          <div><p class="eyebrow">02 · Seasonal readiness ledger</p><h2 id="seasons-h" class="display">Four seasons, four checklists.</h2></div>
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Seasonal readiness ledger</p><h2 id="seasons-h" class="display">Four seasons, four checklists.</h2></div>
           <p>What a lake home needs, when it needs it, and how far ahead local crews book. Pick a season to see the task list.</p>
         </div>
         <div class="segmented" role="tablist" aria-label="Seasons"><button role="tab" id="tab-spring" aria-controls="panel-spring" aria-selected="false" tabindex="-1"><span class="tab-index">01</span>Ice-Out &amp; Spring Launch</button><button role="tab" id="tab-summer" aria-controls="panel-summer" aria-selected="false" tabindex="-1"><span class="tab-index">02</span>Peak Summer Cadence</button><button role="tab" id="tab-fall" aria-controls="panel-fall" aria-selected="false" tabindex="-1"><span class="tab-index">03</span>Fall Prep &amp; Dock Pull</button><button role="tab" id="tab-winter" aria-controls="panel-winter" aria-selected="false" tabindex="-1"><span class="tab-index">04</span>Deep Freeze Watch</button></div>
@@ -234,7 +221,7 @@
     </section>
 
     <!-- ============ FULL-BLEED SHORELINE FRAME (summer) ============ -->
-    <figure class="bleed bleed-summer reveal" aria-label="Illustration: lake house, seawall and pier in summer">
+    <figure class="bleed bleed-summer" aria-label="Illustration: lake house, seawall and pier in summer">
       <div class="bleed-slot"><svg viewBox="0 0 1600 560" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">
               <rect class="sc-sky" width="1600" height="330"/><circle class="sc-sun" cx="1240" cy="110" r="34"/>
               <path class="sc-far" d="M0 300 C200 270 420 285 600 290 S1100 260 1600 285 V330 H0Z"/>
@@ -249,14 +236,14 @@
               <path class="sc-wave" d="M1050 370 q20 -6 40 0 t40 0 t40 0 t40 0"/><path class="sc-wave" d="M1200 400 q20 -6 40 0 t40 0 t40 0 t40 0"/><path class="sc-wave" d="M780 450 q20 -6 40 0 t40 0 t40 0 t40 0"/><path class="sc-wave" d="M1300 460 q20 -6 40 0 t40 0 t40 0 t40 0"/><path class="sc-wave" d="M900 500 q20 -6 40 0 t40 0 t40 0 t40 0"/><path class="sc-wave" d="M1120 520 q20 -6 40 0 t40 0 t40 0 t40 0"/>
               <g class="sc-anno"><line x1="551" y1="250" x2="551" y2="296"/><text x="560" y="246">seawall</text><line x1="820" y1="290" x2="820" y2="320"/><text x="828" y="286">pier</text><line x1="380" y1="120" x2="380" y2="150"/><text x="388" y="116">lake house</text></g>
             </svg></div>
-      <figcaption class="wrap with-rail bleed-cap"><span>Fig. 02 · Shoreline section, summer: house, wall, pier, water</span><span class="num">Seawall · Pier · Lift · Lawn</span></figcaption>
+      <figcaption class="wrap bleed-cap"><span>Fig. 02 · Shoreline section, summer: house, wall, pier, water</span><span class="num">Seawall · Pier · Lift · Lawn</span></figcaption>
     </figure>
 
     <!-- ============ 03 ESTIMATOR ============ -->
     <section id="estimator" class="section section-flush" aria-labelledby="est-h">
-      <div class="wrap with-rail">
-        <div class="section-head reveal">
-          <div><p class="eyebrow">03 · Seasonal estimator</p><h2 id="est-h" class="display">Price out a season before anyone calls.</h2></div>
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Seasonal estimator</p><h2 id="est-h" class="display">Price out a season before anyone calls.</h2></div>
           <p>Build your scope and see a planning range. When it looks right, send it along and one local pro calls you back with a real price.</p>
         </div>
         <div class="est-grid">
@@ -296,9 +283,9 @@
 
     <!-- ============ OVERSIZED TYPOGRAPHIC CALLOUT ============ -->
     <section class="callout" aria-label="How matching works">
-      <div class="wrap with-rail">
-        <p class="callout-big display reveal">One call.<br><em>Not ten.</em></p>
-        <div class="callout-side reveal">
+      <p class="callout-big"><span style="--em:2.891">One call.</span> <em style="--em:2.574">Not ten.</em></p>
+      <div class="wrap">
+        <div class="callout-side">
           <p class="annot"><b>Why it matters</b>Your request goes to the one pro who covers your lake and that service. Nobody else gets your number.</p>
           <a href="#request" class="btn btn-ghost">Send a request</a>
         </div>
@@ -307,18 +294,18 @@
 
     <!-- ============ 04 FIELD NOTES ============ -->
     <section id="field-notes" class="section band-split band-tint" aria-labelledby="notes-h">
-      <div class="wrap with-rail">
-        <div class="section-head reveal">
-          <div><p class="eyebrow">04 · Field notes</p><h2 id="notes-h" class="display">What the lakes teach you.</h2></div>
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Field notes</p><h2 id="notes-h" class="display">What the lakes teach you.</h2></div>
           <p>Practical notes from the shoreline, and how CedarTide handles your request.</p>
         </div>
         <div class="notes-grid">
           <div>
-            <blockquote class="quote reveal"><p>“Photograph the whole run of wall, not just the bad spot. Ice heave rarely stops where the crack does.”</p><footer>Field note · seawalls, Lake Wawasee</footer></blockquote>
-            <blockquote class="quote reveal"><p>“Spring pier lists fill over the winter. Owners who call in February get April. Owners who call in May get June.”</p><footer>Field note · piers &amp; lifts, Tippecanoe chain</footer></blockquote>
-            <blockquote class="quote reveal"><p>“A furnace that quits in January can run a slow leak for weeks before anyone opens the door.”</p><footer>Field note · home watch, Barbee Lakes</footer></blockquote>
+            <blockquote class="quote"><p>“Photograph the whole run of wall, not just the bad spot. Ice heave rarely stops where the crack does.”</p><footer>Field note · seawalls, Lake Wawasee</footer></blockquote>
+            <blockquote class="quote"><p>“Spring pier lists fill over the winter. Owners who call in February get April. Owners who call in May get June.”</p><footer>Field note · piers &amp; lifts, Tippecanoe chain</footer></blockquote>
+            <blockquote class="quote"><p>“A furnace that quits in January can run a slow leak for weeks before anyone opens the door.”</p><footer>Field note · home watch, Barbee Lakes</footer></blockquote>
           </div>
-          <dl class="metrics reveal">
+          <dl class="metrics">
             <div><dt>Local pro per request. Never sold to a list.</dt><dd class="num">1</dd></div>
             <div><dt>Kosciusko County lakes with their own guide.</dt><dd class="num">12</dd></div>
             <div><dt>Cost to homeowners. Providers pay us.</dt><dd class="num">$0</dd></div>
@@ -328,7 +315,7 @@
     </section>
 
     <!-- ============ FULL-BLEED SHORELINE FRAME (winter) ============ -->
-    <figure class="bleed bleed-winter reveal" aria-label="Illustration: the same shoreline in winter, ice on the lake">
+    <figure class="bleed bleed-winter" aria-label="Illustration: the same shoreline in winter, ice on the lake">
       <div class="bleed-slot"><svg viewBox="0 0 1600 560" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">
               <rect class="sc-sky" width="1600" height="330"/><circle class="sc-snow" cx="140" cy="80" r="2"/><circle class="sc-snow" cx="420" cy="60" r="1.5"/><circle class="sc-snow" cx="700" cy="110" r="2"/><circle class="sc-snow" cx="980" cy="70" r="1.5"/><circle class="sc-snow" cx="1250" cy="120" r="2"/><circle class="sc-snow" cx="1480" cy="60" r="1.5"/><circle class="sc-snow" cx="860" cy="40" r="1.5"/><circle class="sc-snow" cx="320" cy="130" r="1.5"/><circle class="sc-snow" cx="1120" cy="40" r="2"/>
               <path class="sc-far" d="M0 300 C200 270 420 285 600 290 S1100 260 1600 285 V330 H0Z"/>
@@ -343,15 +330,15 @@
               <path class="sc-wave" d="M1050 370 q20 -6 40 0 t40 0 t40 0 t40 0"/><path class="sc-wave" d="M1200 400 q20 -6 40 0 t40 0 t40 0 t40 0"/><path class="sc-wave" d="M780 450 q20 -6 40 0 t40 0 t40 0 t40 0"/><path class="sc-wave" d="M1300 460 q20 -6 40 0 t40 0 t40 0 t40 0"/><path class="sc-wave" d="M900 500 q20 -6 40 0 t40 0 t40 0 t40 0"/><path class="sc-wave" d="M1120 520 q20 -6 40 0 t40 0 t40 0 t40 0"/>
               <g class="sc-anno"><line x1="551" y1="250" x2="551" y2="296"/><text x="560" y="246">seawall</text><line x1="820" y1="290" x2="820" y2="320"/><text x="828" y="286">pier</text><line x1="380" y1="120" x2="380" y2="150"/><text x="388" y="116">lake house</text></g>
             </svg></div>
-      <figcaption class="wrap with-rail bleed-cap"><span>Fig. 03 · Same shoreline, deep freeze: pier out, ice in, house closed</span><span class="num">Dec–Feb</span></figcaption>
+      <figcaption class="wrap bleed-cap"><span>Fig. 03 · Same shoreline, deep freeze: pier out, ice in, house closed</span><span class="num">Dec–Feb</span></figcaption>
     </figure>
 
     <!-- ============ 05 REQUEST CARE ============ -->
     <section id="request" class="section request-band section-flush" aria-labelledby="req-h">
-      <div class="wrap with-rail req-grid">
-        <div class="reveal has-annot">
-          <p class="eyebrow">05 · Request care</p>
-          <h2 id="req-h" class="display" style="font-size:clamp(2.2rem,5vw,3.6rem);margin:8px 0 0">One request. One local pro.</h2>
+      <div class="wrap req-grid">
+        <div>
+          <p class="eyebrow">Request care</p>
+          <h2 id="req-h" class="display">One request. One local pro.</h2>
           <p class="muted" style="margin-top:16px;max-width:40ch">Takes about a minute. The pro who covers your lake and that service calls you back, usually the same business day. Prefer the phone? <a class="num" href="tel:+15743957859">(574) 395-7859</a>.</p>
           <p class="annot"><b>Photos help</b>A picture of the wall, pier or boat gets you a real ballpark without waiting for a site visit.</p>
         </div>
@@ -405,8 +392,8 @@
     </section>
 
     <!-- ============ FAQ (mirrors FAQPage schema) ============ -->
-    <section class="section" aria-labelledby="faq-h">
-      <div class="wrap with-rail">
+    <section id="faq" class="section" aria-labelledby="faq-h">
+      <div class="wrap">
         <div class="section-head"><div><p class="eyebrow">Questions</p><h2 id="faq-h" class="display">Before you send it.</h2></div></div>
         <div class="faq">
           <details><summary>Do I need an Indiana DNR permit to repair or replace my seawall?<span aria-hidden="true">+</span></summary><p>Usually, yes. Lake Wawasee, Syracuse, Tippecanoe, Webster, Chapman and Winona are public freshwater lakes under Indiana's Lakes Preservation Act, so most new or replacement seawalls, rip-rap and glacial stone work at the shoreline need a DNR permit or must fit a general license or exemption. Many seasonal piers are exempt if they meet size and use rules. The provider you choose normally handles the application. DNR review can take weeks, so winter is the best time to start a spring project. CedarTide does not file permits or give legal advice.</p></details>
@@ -422,15 +409,15 @@
        Token check: this page reads colors only from assets/tokens.css
        (--surface-*, --ink-*, --rule-*, --accent-*, --status-*). No raw hex in components. -->
   <footer class="colophon">
-    <div class="wrap with-rail">
+    <p class="brand" aria-hidden="true">CedarTide</p>
+    <div class="wrap">
       <div class="colo-grid">
         <div>
-          <p class="brand">CedarTide</p>
-          <p style="margin:10px 0 0;max-width:34ch;opacity:.9">Seasonal lake home and shoreline care, matched to local pros across Kosciusko County, Indiana.</p>
+                    <p style="margin:0;max-width:34ch;opacity:.9">Seasonal lake home and shoreline care, matched to local pros across Kosciusko County, Indiana.</p>
           <p style="margin:16px 0 0"><a class="num" href="tel:+15743957859">(574) 395-7859</a></p>
         </div>
         <nav aria-label="Services"><h2>Services</h2><ul><li><a href="./seawall-repair/">Seawall repair</a></li><li><a href="./piers-docks-boat-lifts/">Piers, docks &amp; boat lifts</a></li><li><a href="./winterization-shrink-wrap-storage/">Winterization &amp; storage</a></li><li><a href="./lakefront-snow-removal/">Lakefront snow removal</a></li><li><a href="./winter-home-watch/">Home watch</a></li><li><a href="./lake-house-opening-closing/">Lake house opening &amp; closing</a></li><li><a href="./vacation-rental-cleaning/">Vacation rental cleaning</a></li><li><a href="./lake-home-maintenance/">Hot tub, septic &amp; pest</a></li></ul></nav>
-        <nav aria-label="Lakes"><h2>Lakes</h2><ul class="lakes"><li><a href="./lakes/lake-wawasee/">Lake Wawasee</a></li><li><a href="./lakes/syracuse-lake/">Syracuse Lake</a></li><li><a href="./lakes/tippecanoe-lake/">Tippecanoe Lake</a></li><li><a href="./lakes/webster-lake/">Webster Lake</a></li><li><a href="./lakes/chapman-lake/">Chapman Lake</a></li><li><a href="./lakes/winona-lake/">Winona Lake</a></li><li><a href="./lakes/dewart-lake/">Dewart Lake</a></li><li><a href="./lakes/barbee-lakes/">Barbee Lakes</a></li><li><a href="./lakes/james-lake/">James Lake</a></li><li><a href="./lakes/oswego-lake/">Oswego Lake</a></li><li><a href="./lakes/pike-lake/">Pike Lake</a></li><li><a href="./lakes/center-lake/">Center Lake</a></li></ul></nav>
+        <nav aria-label="Lakes" id="lakes"><h2>Lakes</h2><ul class="lakes"><li><a href="./lakes/lake-wawasee/">Lake Wawasee</a></li><li><a href="./lakes/syracuse-lake/">Syracuse Lake</a></li><li><a href="./lakes/tippecanoe-lake/">Tippecanoe Lake</a></li><li><a href="./lakes/webster-lake/">Webster Lake</a></li><li><a href="./lakes/chapman-lake/">Chapman Lake</a></li><li><a href="./lakes/winona-lake/">Winona Lake</a></li><li><a href="./lakes/dewart-lake/">Dewart Lake</a></li><li><a href="./lakes/barbee-lakes/">Barbee Lakes</a></li><li><a href="./lakes/james-lake/">James Lake</a></li><li><a href="./lakes/oswego-lake/">Oswego Lake</a></li><li><a href="./lakes/pike-lake/">Pike Lake</a></li><li><a href="./lakes/center-lake/">Center Lake</a></li></ul></nav>
         <nav aria-label="Company"><h2>Company</h2><ul><li><a href="./how-it-works/">How it works</a></li><li><a href="./for-contractors/">For contractors</a></li><li><a href="./privacy/">Privacy</a></li><li><a href="./terms/">Terms</a></li></ul></nav>
       </div>
       <div class="legal">

@@ -15,17 +15,15 @@ e = html.escape
 
 HEAD_TW = """  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62,900;100,400;100,500;100,600;100,700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { theme: { extend: {
       colors: { canvas: '#EFE9DC', hairline: '#D8D0BE', lake: '#1F303D', lakedeep: '#15222C', ink: '#1F303D', muted: '#4A5661', mist: '#E0DECF', ochre: '#7D5210', sage: '#4C6152' },
-      fontFamily: { serif: ['"Instrument Serif"', 'Georgia', 'serif'], sans: ['Inter', 'system-ui', 'sans-serif'] } } } };
+      fontFamily: { sans: ['Archivo', 'system-ui', 'sans-serif'] } } } };
   </script>
   <style>
-    html { scroll-behavior: smooth; }
-    @view-transition { navigation: auto; }
-    .display { font-family: 'Instrument Serif', Georgia, serif; letter-spacing: -0.03em; font-weight: 400; }
+    .display { font-family: Archivo, 'Arial Narrow', sans-serif; font-weight: 900; font-stretch: 62%; letter-spacing: -0.02em; word-spacing: .07em; }
     .field { width: 100%; border: 1px solid #D8D0BE; border-radius: .6rem; background: #fff; padding: .75rem .9rem; color: #1F303D; font-size: 1rem; }
     .field:focus { outline: 2px solid #1F303D; outline-offset: 1px; border-color: #1F303D; }
     .hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
@@ -34,7 +32,7 @@ HEAD_TW = """  <link rel="preconnect" href="https://fonts.googleapis.com">
     details[open] .chev { transform: rotate(45deg); }
     .spinner { width: 1rem; height: 1rem; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 9999px; animation: spin .7s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .prose-ksp h2 { font-family: 'Instrument Serif', Georgia, serif; letter-spacing: -0.03em; font-size: 1.875rem; line-height: 1.2; color: #1F303D; margin-top: 2.5rem; }
+    .prose-ksp h2 { font-family: Archivo, 'Arial Narrow', sans-serif; font-weight: 900; font-stretch: 62%; letter-spacing: -0.02em; word-spacing: .07em; font-size: 2.1rem; line-height: 1.2; color: #1F303D; margin-top: 2.5rem; }
     .prose-ksp strong { color: #1F303D; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
@@ -87,7 +85,7 @@ def header():
     lakes = "".join(f'<li><a class="block rounded px-2 py-1.5 hover:bg-canvas hover:text-lake" href="/lakes/{l["slug"]}/">{e(l["name"])}</a></li>' for l in LAKES)
     return f"""  <header class="sticky top-0 z-40 border-b border-hairline bg-white/80 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-      <a href="/" class="display text-lg leading-tight text-lake sm:text-2xl">{BRAND}</a>
+      <a href="/" class="display text-2xl leading-tight text-lake sm:text-3xl">{BRAND}</a>
       <nav aria-label="Main" class="hidden items-center gap-6 text-sm md:flex">
         <details class="relative"><summary class="hover:text-lake">Services</summary>
           <ul class="absolute left-0 mt-3 w-64 rounded-xl border border-hairline bg-white p-2 text-sm">{svc}</ul></details>
@@ -142,7 +140,7 @@ def lead_form(service=None, lake=None, heading="Get a free photo estimate"):
     data = (f' data-service="{service}"' if service else "") + (f' data-lake="{lake}"' if lake else "")
     return f"""<div id="quote" class="scroll-mt-24">
           <form data-lead-form="lead"{data} novalidate class="rounded-2xl border border-hairline bg-white p-5 md:p-7">
-            <h2 class="display text-3xl">{e(heading)}</h2>
+            <h2 class="display text-4xl leading-none">{e(heading)}</h2>
             <p class="mt-1 text-sm text-muted">About a minute. One local pro calls you back, usually the same business day.</p>
             <div class="mt-5 space-y-4">
               <div><label class="mb-1 block text-sm font-medium" for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required class="field"></div>
@@ -181,7 +179,7 @@ def faq_block(faqs, heading="Common questions"):
             <p class="mt-3 text-muted">{e(a)}</p></details>""" for q, a in faqs)
     return f"""    <section aria-label="{e(heading)}" class="border-t border-hairline bg-white">
       <div class="mx-auto max-w-3xl px-4 py-14 md:py-20">
-        <h2 class="display text-3xl md:text-4xl">{e(heading)}</h2>
+        <h2 class="display text-4xl leading-none md:text-6xl">{e(heading)}</h2>
         <div class="mt-6 divide-y divide-hairline border-y border-hairline">{items}
         </div>
       </div>
@@ -229,7 +227,7 @@ def build_service(s):
       <div class="mt-6 grid items-start gap-12 lg:grid-cols-12">
         <div class="lg:col-span-7">
           {kicker}
-          <h1 class="display mt-3 text-5xl leading-[1.0] md:text-6xl">{e(s["h1"])}</h1>
+          <h1 class="display mt-3 text-6xl leading-[.92] md:text-8xl">{e(s["h1"])}</h1>
           <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">{e(s["intro"])}</p>
           {offnote}
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -244,7 +242,7 @@ def build_service(s):
     </section>
 
     <section class="mx-auto max-w-6xl px-4 pb-14">
-      <h2 class="display text-3xl md:text-4xl">What the pro can handle</h2>
+      <h2 class="display text-4xl leading-none md:text-6xl">What the pro can handle</h2>
       <div class="mt-6 grid gap-4 md:grid-cols-2">{includes}
       </div>
     </section>
@@ -252,7 +250,7 @@ def build_service(s):
     <section class="border-y border-hairline bg-white">
       <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-12">
         <div class="md:col-span-5">
-          <h2 class="display text-3xl md:text-4xl">Planning ranges</h2>
+          <h2 class="display text-4xl leading-none md:text-6xl">Planning ranges</h2>
           <p class="mt-3 text-muted">{e(s["cost_note"])}</p>
           <p class="mt-3 text-xs text-muted">For planning only. Your independent provider sets the actual price.</p>
         </div>
@@ -262,7 +260,7 @@ def build_service(s):
     </section>
 
     <section class="mx-auto max-w-6xl px-4 py-14">
-      <h2 class="display text-3xl md:text-4xl">How it works</h2>
+      <h2 class="display text-4xl leading-none md:text-6xl">How it works</h2>
       <ol class="mt-6 grid gap-4 md:grid-cols-3">
         <li class="rounded-2xl border border-hairline bg-white p-6"><p class="display text-4xl text-lake tabular-nums">1</p><p class="mt-2 font-medium">Send a photo and a few details</p><p class="mt-1 text-sm text-muted">About a minute on your phone.</p></li>
         <li class="rounded-2xl border border-hairline bg-white p-6"><p class="display text-4xl text-lake tabular-nums">2</p><p class="mt-2 font-medium">One local pro gets it</p><p class="mt-1 text-sm text-muted">Not ten. Matched by your lake and the work you need.</p></li>
@@ -302,7 +300,7 @@ def build_lake(l):
       <div class="mt-6 grid items-start gap-12 lg:grid-cols-12">
         <div class="lg:col-span-7">
           <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sage">{e(l['name'])} · {e(l['towns'])}</p>
-          <h1 class="display mt-3 text-5xl leading-[1.0] md:text-6xl">{e(l['name'])} seawall, pier and lake home services</h1>
+          <h1 class="display mt-3 text-6xl leading-[.92] md:text-8xl">{e(l['name'])} seawall, pier and lake home services</h1>
           <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">{e(l['intro'])}</p>
           <h2 class="mt-10 text-xs font-semibold uppercase tracking-[0.2em] text-sage">Local notes</h2>
           <ul class="mt-3 max-w-xl space-y-3 text-ink">{notes}</ul>
@@ -315,11 +313,11 @@ def build_lake(l):
 
     <section class="mx-auto max-w-6xl px-4 pb-14">
       <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
-        <div><h2 class="display text-3xl">Summer shoreline work</h2><div class="mt-5 grid gap-3">{svc_cards("summer")}
+        <div><h2 class="display text-4xl leading-none">Summer shoreline work</h2><div class="mt-5 grid gap-3">{svc_cards("summer")}
         </div></div>
-        <div><h2 class="display text-3xl">Winter protection</h2><div class="mt-5 grid gap-3">{svc_cards("winter")}
+        <div><h2 class="display text-4xl leading-none">Winter protection</h2><div class="mt-5 grid gap-3">{svc_cards("winter")}
         </div></div>
-        <div><h2 class="display text-3xl">Lake home care</h2><div class="mt-5 grid gap-3">{svc_cards("year")}
+        <div><h2 class="display text-4xl leading-none">Lake home care</h2><div class="mt-5 grid gap-3">{svc_cards("year")}
         </div></div>
       </div>
       <h2 class="display mt-14 text-2xl">Other lakes we cover</h2>
@@ -342,7 +340,7 @@ def build_lake(l):
 # ---------------------------------------------------------------- SUPPORTING PAGES
 def prose(title, h1, inner, path, meta, noindex=False):
     body = f"""    <section class="mx-auto max-w-3xl px-4 py-14 md:py-20">
-      <h1 class="display text-5xl leading-[1.0] md:text-6xl">{h1}</h1>
+      <h1 class="display text-6xl leading-[.92] md:text-8xl">{h1}</h1>
       <div class="prose-ksp mt-8 space-y-5 text-lg leading-relaxed text-muted">{inner}</div>
     </section>"""
     page(path, title, meta, body, noindex=noindex)
@@ -367,7 +365,7 @@ def build_contractors():
       <div class="grid items-start gap-12 lg:grid-cols-12">
         <div class="lg:col-span-7">
           <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sage">For marine contractors, caretakers, cleaners and home-service pros</p>
-          <h1 class="display mt-3 text-5xl leading-[1.0] md:text-6xl">Exclusive lakefront calls on your lakes. Nobody else gets them.</h1>
+          <h1 class="display mt-3 text-6xl leading-[.92] md:text-8xl">Exclusive lakefront calls on your lakes. Nobody else gets them.</h1>
           <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">Homeowners on Wawasee, Syracuse, Tippecanoe, Webster, Dewart, the Barbee chain and the rest of the county's lakes find us when they need a seawall, a pier, a lift, a house opened or closed, a rental cleaned or a winter check. We send each request to one contractor only: the one who holds that lake and service.</p>
           <ul class="mt-8 max-w-xl space-y-4">
             <li class="rounded-2xl border border-hairline bg-white p-5"><p class="font-medium">Pre-qualified calls and photo quotes</p><p class="mt-1 text-sm text-muted">Lake, service, notes and a photo arrive by email (and text, if you want) before you call back.</p></li>
@@ -379,7 +377,7 @@ def build_contractors():
         <div class="lg:col-span-5">
           <div id="quote" class="scroll-mt-24">
           <form data-lead-form="partner" novalidate class="rounded-2xl border border-hairline bg-white p-5 md:p-7">
-            <h2 class="display text-3xl">Check your lake's availability</h2>
+            <h2 class="display text-4xl leading-none">Check your lake's availability</h2>
             <p class="mt-1 text-sm text-muted">We'll call you within one business day.</p>
             <div class="mt-5 space-y-4">
               <div><label class="mb-1 block text-sm font-medium" for="p-company">Company</label><input id="p-company" name="company" autocomplete="organization" class="field"></div>
@@ -395,7 +393,7 @@ def build_contractors():
             <button type="submit" data-idle="Check availability" class="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-lake px-6 py-3.5 font-semibold text-white hover:bg-lakedeep disabled:opacity-70"><span data-spinner class="spinner hidden" aria-hidden="true"></span><span data-label>Check availability</span></button>
             <p data-status class="mt-3 text-sm" role="status" aria-live="polite"></p>
           </form>
-          <div data-thank-you tabindex="-1" class="hidden rounded-2xl border border-hairline bg-white p-8 text-center"><h2 class="display text-3xl">Thanks. We'll call you.</h2><p class="mt-2 text-muted">Usually within one business day.</p></div>
+          <div data-thank-you tabindex="-1" class="hidden rounded-2xl border border-hairline bg-white p-8 text-center"><h2 class="display text-4xl leading-none">Thanks. We'll call you.</h2><p class="mt-2 text-muted">Usually within one business day.</p></div>
           </div>
         </div>
       </div>

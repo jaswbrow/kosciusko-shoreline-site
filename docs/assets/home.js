@@ -1,4 +1,4 @@
-/* CedarTide homepage: seasonal ledger tabs, sticky-index rail, reveals and the seasonal estimator.
+/* CedarTide homepage: seasonal ledger tabs and the seasonal estimator. The page's only animation lives in hero.js.
    No build step. Types are documented with JSDoc so editors still check them. */
 (() => {
   'use strict';
@@ -89,7 +89,6 @@
   // ======================= DOM HELPERS =======================
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   document.documentElement.classList.remove('no-js');
 
@@ -121,32 +120,6 @@
     const m = new Date().getMonth() + 1;
     const idx = m >= 3 && m <= 5 ? 0 : m <= 8 ? 1 : m <= 11 ? 2 : 3;
     select(tabs[m === 12 || m <= 2 ? 3 : idx]);
-  }
-
-  // ======================= STICKY INDEX RAIL =======================
-  function initRail() {
-    const links = $$('.rail a');
-    if (!links.length || !('IntersectionObserver' in window)) return;
-    const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        links.forEach((a) => a.removeAttribute('aria-current'));
-        const a = byId.get(en.target.id);
-        if (a) a.setAttribute('aria-current', 'true');
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    byId.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
-  }
-
-  // ======================= REVEALS =======================
-  function initReveals() {
-    const els = $$('.reveal');
-    if (reduced || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    els.forEach((e) => io.observe(e));
   }
 
   // ======================= ESTIMATOR UI =======================
@@ -239,8 +212,8 @@
       const notes = form.querySelector('[name="notes"]');
       if (notes) notes.value = root.dataset.summary + (notes.value && !notes.value.startsWith('CedarTide seasonal scope') ? '\n\n' + notes.value : '');
       const chip = $('#scope-attached'); if (chip) chip.hidden = false;
-      $('#request').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-      setTimeout(() => form.querySelector('[name="name"]').focus({ preventScroll: true }), reduced ? 0 : 500);
+      $('#request').scrollIntoView({ block: 'start' });
+      setTimeout(() => form.querySelector('[name="name"]').focus({ preventScroll: true }), 0);
     });
 
     apply(DEFAULTS);
@@ -248,58 +221,10 @@
   }
 
 
-  // ======================= KINETIC HEADLINE, SCROLL SCRUB, MAGNETIC CTA =======================
-  function initKinetic() {
-    $$('.kinetic').forEach((h) => {
-      let i = 0;
-      const walk = (node) => {
-        [...node.childNodes].forEach((c) => {
-          if (c.nodeType === 3) {
-            const frag = document.createDocumentFragment();
-            c.textContent.split(/(\s+)/).forEach((part) => {
-              if (!part) return;
-              if (/^\s+$/.test(part)) { frag.append(part); return; }
-              const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', String(i++)); s.textContent = part; frag.append(s);
-            });
-            c.replaceWith(frag);
-          } else if (c.nodeType === 1) walk(c);
-        });
-      };
-      walk(h);
-      requestAnimationFrame(() => requestAnimationFrame(() => h.classList.add('in')));
-    });
-  }
-
-  function initScrub() {
-    const slot = $('.media-slot');
-    if (!slot || reduced) return;
-    let ticking = false;
-    const update = () => {
-      const r = slot.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, 1 - (r.bottom / (innerHeight + r.height))));
-      slot.style.setProperty('--scrub', p.toFixed(3));
-      ticking = false;
-    };
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    update();
-  }
-
-  function initMagnetic() {
-    if (reduced || !matchMedia('(pointer: fine)').matches) return;
-    $$('.magnetic').forEach((el) => {
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - r.left - r.width / 2) * 0.18, y = (e.clientY - r.top - r.height / 2) * 0.28;
-        el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-      });
-      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
-    });
-  }
-
   // Lake/service shortcuts (?lake=...&service=...) are handled by site.js. Year in colophon:
   document.addEventListener('DOMContentLoaded', () => {
     const ledger = $('#seasons'); if (ledger) initTabs(ledger);
-    initRail(); initReveals(); initEstimator(); initKinetic(); initScrub(); initMagnetic();
+    initEstimator();
   });
 
   // Expose the pure functions for quick console checks.
