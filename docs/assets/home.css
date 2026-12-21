@@ -274,3 +274,92 @@ input[type="file"] { font-size: .85rem; color: var(--ink-muted); max-width: 100%
   .segmented[role="tablist"] [role="tab"] { border-radius: 10px; text-align: left; padding: 10px 12px; }
 }
 @media (min-width: 960px) { .figure .figcap { padding-right: 40px; } }
+
+/* ======================= Rhythm pass: bleeds, callout, split bands ======================= */
+.section-flush { border-top: 0; }
+.band-tint { background: var(--surface-water-tint); border-top: 0; }
+
+/* Asymmetric split bands: oversized heading column offset against content */
+@media (min-width: 1000px) {
+  .band-split > .wrap { display: grid; grid-template-columns: 4fr 8fr; column-gap: 56px; align-items: start; }
+  .band-split .section-head { display: block; position: sticky; top: 96px; margin: 0; }
+  .band-split .section-head h2 { font-size: clamp(2.8rem, 4.6vw, 4.4rem); }
+  .band-split .section-head p { margin-top: 18px; }
+  #seasons.band-split .segmented, #seasons.band-split .ledger-panel { grid-column: 2; }
+  #seasons.band-split .segmented { justify-self: start; }
+  #field-notes.band-split .notes-grid { grid-template-columns: 1fr; }
+  #field-notes.band-split .metrics { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24px; margin-top: 8px; }
+  #field-notes.band-split .metrics div { flex-direction: column-reverse; align-items: flex-start; border-bottom: 0; border-top: 1px solid var(--rule-strong); }
+}
+.band-tint .segmented { background: var(--surface-paper); }
+.band-tint .quote { border-bottom-color: var(--rule-strong); }
+
+/* Full-bleed shoreline frames */
+.bleed { margin: 0; background: var(--surface-paper); }
+.bleed-slot { position: relative; width: 100%; aspect-ratio: 16 / 6; overflow: hidden; }
+@media (max-width: 719px) { .bleed-slot { aspect-ratio: 16 / 9; } }
+.bleed-slot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bleed-cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding-top: 12px; padding-bottom: 12px; font-size: .75rem; color: var(--ink-muted); border-bottom: 1px solid var(--rule-hairline); }
+
+.bleed-summer .sc-sky { fill: var(--surface-paper); }
+.bleed-summer .sc-sun { fill: var(--accent-secondary); opacity: .85; }
+.bleed-summer .sc-far { fill: var(--surface-water-tint); }
+.bleed-summer .sc-tree { fill: var(--accent-primary); }
+.bleed-summer .sc-house { fill: var(--ink-primary); }
+.bleed-summer .sc-win { fill: var(--accent-secondary); }
+.bleed-summer .sc-lawn, .bleed-summer .sc-bank { fill: var(--accent-primary); }
+.bleed-summer .sc-lake { fill: var(--surface-ink-band); }
+.bleed-summer .sc-wall { fill: var(--rule-strong); }
+.bleed-summer .sc-riprap { fill: var(--ink-muted); }
+.bleed-summer .sc-deck { stroke: var(--accent-secondary); stroke-width: 6; }
+.bleed-summer .sc-post { stroke: var(--accent-secondary); stroke-width: 3; }
+.bleed-summer .sc-wave { fill: none; stroke: var(--ink-inverse); stroke-width: 1.5; opacity: .45; }
+.bleed-summer .sc-anno line { stroke: var(--ink-primary); stroke-width: 1; }
+.bleed-summer .sc-anno text { fill: var(--ink-primary); font: 500 15px var(--font-body); }
+
+.bleed-winter { background: var(--surface-ink-band); }
+.bleed-winter .bleed-cap { color: var(--ink-inverse); opacity: .85; border-bottom-color: color-mix(in srgb, var(--ink-inverse) 20%, transparent); }
+.bleed-winter .sc-sky { fill: var(--surface-ink-band); }
+.bleed-winter .sc-snow { fill: var(--ink-inverse); opacity: .8; }
+.bleed-winter .sc-far { fill: var(--accent-primary-press); }
+.bleed-winter .sc-tree { fill: var(--accent-primary-press); stroke: var(--ink-inverse); stroke-width: 1; stroke-opacity: .5; }
+.bleed-winter .sc-house { fill: var(--accent-primary-press); stroke: var(--ink-inverse); stroke-width: 1.2; }
+.bleed-winter .sc-win { fill: var(--surface-ink-band); }
+.bleed-winter .sc-lawn, .bleed-winter .sc-bank { fill: var(--ink-inverse); opacity: .92; }
+.bleed-winter .sc-lake { fill: var(--surface-water-tint); }
+.bleed-winter .sc-ice { fill: var(--surface-paper); }
+.bleed-winter .sc-wall { fill: var(--ink-muted); }
+.bleed-winter .sc-riprap { fill: var(--ink-muted); }
+.bleed-winter .sc-deck, .bleed-winter .sc-post { display: none; }  /* pier is out for winter */
+.bleed-winter .sc-wave { fill: none; stroke: var(--rule-strong); stroke-width: 1.5; }
+.bleed-winter .sc-anno line { stroke: var(--ink-inverse); }
+.bleed-winter .sc-anno text { fill: var(--ink-inverse); font: 500 15px var(--font-body); }
+.bleed-winter .sc-anno line:nth-of-type(2), .bleed-winter .sc-anno text:nth-of-type(2) { display: none; }
+
+/* Oversized typographic callout */
+.callout { padding: 88px 0 72px; border-top: 1px solid var(--rule-hairline); overflow: hidden; }
+.callout .wrap { display: grid; gap: 28px; align-items: end; }
+@media (min-width: 1000px) { .callout .wrap { grid-template-columns: 9fr 3fr; column-gap: 40px; } }
+.callout-big { margin: 0; font-size: clamp(4.4rem, 15vw, 13rem); line-height: .86; color: var(--ink-primary); }
+.callout-big em { color: var(--accent-secondary); }
+.callout-side { display: grid; gap: 18px; justify-items: start; }
+
+/* Request: dark heading column against a paper form column */
+.request-band { padding: 0; }
+.request-band .req-grid { gap: 0; }
+@media (min-width: 960px) { .request-band > .wrap { max-width: none; padding: 0; } .request-band .req-grid { grid-template-columns: 5fr 7fr; } }
+.request-band .req-grid > :first-child { background: var(--surface-ink-band); color: var(--ink-inverse); padding: 56px 24px; }
+.request-band .req-grid > :first-child .eyebrow, .request-band .req-grid > :first-child .muted, .request-band .req-grid > :first-child a { color: var(--ink-inverse); }
+.request-band .req-grid > :first-child .annot { color: var(--ink-inverse); opacity: .9; }
+.request-band .req-grid > :first-child .annot b { color: var(--ink-inverse); }
+.request-band .req-grid > :last-child { padding: 40px 20px 64px; }
+@media (min-width: 960px) {
+  .request-band .req-grid > :first-child { padding: 104px 56px 104px max(40px, calc((100vw - 1240px) / 2 + 40px)); }
+  .request-band .req-grid > :last-child { padding: 96px max(40px, calc((100vw - 1240px) / 2 + 40px)) 104px 56px; }
+}
+@media (min-width: 1280px) { .request-band .req-grid > :first-child { padding-left: max(240px, calc((100vw - 1240px) / 2 + 240px)); } }
+@media (min-width: 1000px) {
+  #seasons.band-split .segmented { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; border-radius: 12px; }
+  #seasons.band-split .segmented [role="tab"] { border-radius: 8px; text-align: left; padding: 10px 12px; }
+}
+.request-band #req-h { font-size: clamp(2.4rem, 4vw, 3.4rem) !important; }
