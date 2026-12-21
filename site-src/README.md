@@ -27,3 +27,8 @@ site/
 - The privacy and terms pages are plain-English starters, not legal advice. Have someone review them before you run ads.
 - Submit `sitemap.xml` in Google Search Console after launch.
 - Each page has its own form with the service or lake already selected. Every form posts to the same router.
+
+## Homepage hero
+- `site-src/hero/render.py` renders the lake house model (one key light, real ground shadow) into `docs/assets/hero-*.webp`. Rerun it only to change the model; its header lists the setup. If you change the camera or the boat, copy the printed `HERO_GEO` into `docs/assets/hero.js`.
+- `docs/assets/hero.js` moves the water and rocks the boat. It is the site's only animation, and it stays still for visitors who ask for reduced motion.
+- One typeface everywhere: Archivo. Headlines use its 900 weight at 62% width.

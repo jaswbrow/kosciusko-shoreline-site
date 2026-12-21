@@ -36,20 +36,24 @@
   --radius-none: 0;
   --radius-control: 999px;
   --radius-field: 6px;
+  --glass-fill: color-mix(in srgb, var(--surface-elevated) 62%, transparent);
+  --glass-rim: rgba(255,255,255,.9);
+  --shadow-glass: 14px 20px 44px -14px rgba(31,48,61,.42), 3px 4px 10px -4px rgba(31,48,61,.22);  /* falls right and down, like the hero */
   --shadow-detent: inset 0 1px 0 rgba(255,255,255,.18), 0 1px 0 rgba(31,48,61,.10);
   --shadow-detent-pressed: inset 0 2px 3px rgba(31,48,61,.22);
 
   /* Type */
-  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --tracking-display: -0.025em;
-  --tracking-body: -0.011em;
+  --font-display: 'Archivo', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display-weight: 900;
+  --display-width: 62%;               /* Archivo's condensed cut: one family, headline to fine print */
+  --tracking-display: -0.02em;
+  --tracking-body: 0;
 
   /* Motion */
   --ease-spring: cubic-bezier(.2, .9, .25, 1.12);
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --duration-micro: 140ms;
-  --duration-section: 720ms;
 
   /* Focus */
   --focus-ring: 0 0 0 2px var(--surface-paper), 0 0 0 4px var(--accent-primary);
@@ -65,5 +69,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --duration-micro: 0ms; --duration-section: 0ms; }
+  :root { --duration-micro: 0ms; }
 }
