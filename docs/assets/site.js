@@ -2,7 +2,7 @@
 (() => {
   // ====== CONFIG: paste your Apps Script Web App URL (ends in /exec) ======
   const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwSbd7Tmp2YQKzGo_84AFdu_MRRFbO1x6HT5lU46lIs1y4NjlQoOM4MQvbUlDOzrT2C9g/exec';
-  const PHONE_DISPLAY = '(574) 555-0199';
+  const PHONE_DISPLAY = '(574) 395-7859';
 
   const month = new Date().getMonth() + 1;
   const season = (month >= 3 && month <= 9) ? 'summer' : 'winter';

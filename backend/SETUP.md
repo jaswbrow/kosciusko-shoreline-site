@@ -43,7 +43,7 @@ Every service page and lake page should link to the form with the right choice a
 - Add `?season=summer` or `?season=winter` to preview either mode on any device.
 
 ## Before going live
-- **Replace these placeholders:** `(574) 555-0199` / `+15745550199` (it appears in the header, hero, thank-you message, footer and schema), `APPS_SCRIPT_URL`, and `ADMIN_EMAIL`.
+- **Replace these placeholders:** `(574) 395-7859` / `+15743957859` (it appears in the header, hero, thank-you message, footer and schema), `APPS_SCRIPT_URL`, and `ADMIN_EMAIL`.
 - **Confirm the sample-estimate ranges** in the `PREVIEW` block of `index.html` with your partners. They are labeled as planning ballparks, but a homeowner will still hold a contractor to them.
 - **Photo links are set to "anyone with the link,"** so partners can open them without a Google account. The photo is also attached to the partner's email. To keep photos private, set `PHOTO_LINK_SHARING = false`.
 - **Email limits.** A free Gmail account can send about 100 emails a day. If you run low, the lead is still logged, and you get an email asking you to forward it by hand.

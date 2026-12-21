@@ -203,7 +203,7 @@ def crumbs(items):
     return f'<nav aria-label="Breadcrumb" class="text-xs text-muted">{" / ".join(parts)}</nav>'
 
 
-PROVIDER = {"@type": "LocalBusiness", "@id": DOMAIN + "/#business", "name": BRAND, "telephone": "+1-574-555-0199", "url": DOMAIN + "/"}
+PROVIDER = {"@type": "LocalBusiness", "@id": DOMAIN + "/#business", "name": BRAND, "telephone": "+1-574-395-7859", "url": DOMAIN + "/"}
 
 # ---------------------------------------------------------------- SERVICE PAGES
 def build_service(s):

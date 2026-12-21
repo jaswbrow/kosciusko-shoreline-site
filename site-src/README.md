@@ -20,7 +20,7 @@ site/
 - **Backend:** `/lead-router/Code.gs`. It handles both homeowner leads and contractor applications. Applications go to a "Partner Applications" tab, which is created automatically.
 
 ## Before launch
-- Replace `(574) 555-0199`. It appears in `content.py` (rebuild afterward), in `docs/index.html`, and in `docs/assets/site.js`.
+- Replace `(574) 395-7859`. It appears in `content.py` (rebuild afterward), in `docs/index.html`, and in `docs/assets/site.js`.
 - Confirm the planning price ranges, in `content.py` (`costs`) and in the homepage `PREVIEW` block.
 - The privacy and terms pages are plain-English starters, not legal advice. Have someone review them before you run ads.
 - Submit `sitemap.xml` in Google Search Console after launch.
