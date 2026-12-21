@@ -19,23 +19,23 @@ HEAD_TW = """  <link rel="preconnect" href="https://fonts.googleapis.com">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { theme: { extend: {
-      colors: { canvas: '#F9F8F6', hairline: '#E5E4DF', lake: '#1E3A34', lakedeep: '#16302A', ink: '#0F172A', muted: '#475569', mist: '#EEF2EF' },
+      colors: { canvas: '#E6EAEC', hairline: '#CDD3D7', lake: '#18222B', lakedeep: '#0E151B', ink: '#18222B', muted: '#4B5661', mist: '#D9DFE2', copper: '#984A2E' },
       fontFamily: { serif: ['"Instrument Serif"', 'Georgia', 'serif'], sans: ['Inter', 'system-ui', 'sans-serif'] } } } };
   </script>
   <style>
     html { scroll-behavior: smooth; }
     @view-transition { navigation: auto; }
     .display { font-family: 'Instrument Serif', Georgia, serif; letter-spacing: -0.03em; font-weight: 400; }
-    .field { width: 100%; border: 1px solid #E5E4DF; border-radius: .6rem; background: #fff; padding: .75rem .9rem; color: #0F172A; font-size: 1rem; }
-    .field:focus { outline: 2px solid #1E3A34; outline-offset: 1px; border-color: #1E3A34; }
+    .field { width: 100%; border: 1px solid #CDD3D7; border-radius: .6rem; background: #fff; padding: .75rem .9rem; color: #18222B; font-size: 1rem; }
+    .field:focus { outline: 2px solid #18222B; outline-offset: 1px; border-color: #18222B; }
     .hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
     details > summary { list-style: none; cursor: pointer; }
     details > summary::-webkit-details-marker { display: none; }
     details[open] .chev { transform: rotate(45deg); }
     .spinner { width: 1rem; height: 1rem; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 9999px; animation: spin .7s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .prose-ksp h2 { font-family: 'Instrument Serif', Georgia, serif; letter-spacing: -0.03em; font-size: 1.875rem; line-height: 1.2; color: #0F172A; margin-top: 2.5rem; }
-    .prose-ksp strong { color: #0F172A; }
+    .prose-ksp h2 { font-family: 'Instrument Serif', Georgia, serif; letter-spacing: -0.03em; font-size: 1.875rem; line-height: 1.2; color: #18222B; margin-top: 2.5rem; }
+    .prose-ksp strong { color: #18222B; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
   <script src="/assets/site.js" defer></script>"""
@@ -62,8 +62,8 @@ def page(path, title, meta, body, schema=None, noindex=False):
   <meta property="og:description" content="{e(meta)}">
   <meta property="og:url" content="{canonical}">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#1E3A34">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231E3A34%27/%3E%3Cpath d=%27M6 20c3-2 5-2 8 0s5 2 8 0 4-2 4-2M6 14c3-2 5-2 8 0s5 2 8 0 4-2 4-2%27 stroke=%27%23F9F8F6%27 stroke-width=%272.2%27 fill=%27none%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#18222B">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2318222B%27/%3E%3Cpath d=%27M6 20c3-2 5-2 8 0s5 2 8 0 4-2 4-2M6 14c3-2 5-2 8 0s5 2 8 0 4-2 4-2%27 stroke=%27%23E6EAEC%27 stroke-width=%272.2%27 fill=%27none%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 {HEAD_TW}{ld}
 </head>
 <body class="bg-canvas text-ink font-sans antialiased">
@@ -101,8 +101,8 @@ def header():
         <details class="relative md:hidden"><summary aria-label="Menu" class="rounded-full border border-hairline bg-white p-2">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
           <div class="absolute right-0 mt-3 w-64 rounded-xl border border-hairline bg-white p-3 text-sm">
-            <p class="px-2 pb-1 text-xs font-semibold uppercase tracking-[0.18em] text-lake">Services</p><ul>{svc}</ul>
-            <p class="mt-2 px-2 pb-1 text-xs font-semibold uppercase tracking-[0.18em] text-lake">Lakes</p><ul>{lakes}</ul>
+            <p class="px-2 pb-1 text-xs font-semibold uppercase tracking-[0.18em] text-copper">Services</p><ul>{svc}</ul>
+            <p class="mt-2 px-2 pb-1 text-xs font-semibold uppercase tracking-[0.18em] text-copper">Lakes</p><ul>{lakes}</ul>
             <ul class="mt-2 border-t border-hairline pt-2"><li><a class="block px-2 py-1.5" href="/how-it-works/">How it works</a></li><li><a class="block px-2 py-1.5" href="/for-contractors/">For contractors</a></li></ul>
           </div></details>
       </div>
@@ -159,7 +159,7 @@ def lead_form(service=None, lake=None, heading="Get a free photo estimate"):
                 <input id="f-photo" data-photo type="file" accept="image/*" class="block w-full text-sm text-muted file:mr-3 file:rounded-full file:border-0 file:bg-lake file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-lakedeep">
                 <div data-photo-preview class="mt-2 hidden items-center gap-3"><img alt="" class="h-14 w-14 rounded-md border border-hairline object-cover"><span class="text-xs text-muted"></span></div></div>
               <div class="hp" aria-hidden="true"><label for="f-hp">Company website</label><input id="f-hp" name="company_website" tabindex="-1" autocomplete="off"></div>
-              <div class="flex items-start gap-2 text-sm"><input id="f-consent" name="consent" type="checkbox" class="mt-1 h-4 w-4 accent-[#1E3A34]">
+              <div class="flex items-start gap-2 text-sm"><input id="f-consent" name="consent" type="checkbox" class="mt-1 h-4 w-4 accent-[#18222B]">
                 <label for="f-consent" class="text-muted">I agree that {BRAND} may share my request with one independent local provider, and that they may call or text me about it. Message and data rates may apply. Reply STOP to opt out.</label></div>
             </div>
             <button type="submit" class="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-lake px-6 py-3.5 font-semibold text-white hover:bg-lakedeep disabled:cursor-wait disabled:opacity-70">
@@ -213,11 +213,11 @@ def build_service(s):
     year_round = s["season"] == "year"
     other_season = "winter" if s["season"] == "summer" else "summer"
     if year_round:
-        kicker = '<p class="text-xs font-semibold uppercase tracking-[0.2em] text-lake">Year-round lake home care</p>'
+        kicker = '<p class="text-xs font-semibold uppercase tracking-[0.2em] text-copper">Year-round lake home care</p>'
         offnote = f'<p class="mt-6 max-w-xl rounded-xl border border-hairline bg-white p-4 text-sm text-ink">{e(s["offseason_note"])}</p>'
     else:
-        kicker = (f'<p data-season-only="{s["season"]}" hidden class="text-xs font-semibold uppercase tracking-[0.2em] text-lake">In season now</p>\n'
-                  f'          <p data-season-only="{other_season}" hidden class="text-xs font-semibold uppercase tracking-[0.2em] text-lake">Booking ahead now</p>')
+        kicker = (f'<p data-season-only="{s["season"]}" hidden class="text-xs font-semibold uppercase tracking-[0.2em] text-copper">In season now</p>\n'
+                  f'          <p data-season-only="{other_season}" hidden class="text-xs font-semibold uppercase tracking-[0.2em] text-copper">Booking ahead now</p>')
         offnote = f'<p data-season-only="{other_season}" hidden class="mt-6 max-w-xl rounded-xl border border-hairline bg-white p-4 text-sm text-ink">{e(s["offseason_note"])}</p>'
     includes = "".join(f"""
           <div class="rounded-2xl border border-hairline bg-white p-6"><h3 class="display text-2xl">{e(t)}</h3><p class="mt-2 text-muted">{e(d)}</p></div>""" for t, d in s["includes"])
@@ -301,10 +301,10 @@ def build_lake(l):
       {crumbs([("Home", "/"), ("Lakes", "/#quote"), (l["name"], path)])}
       <div class="mt-6 grid items-start gap-12 lg:grid-cols-12">
         <div class="lg:col-span-7">
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-lake">{e(l['name'])} · {e(l['towns'])}</p>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-copper">{e(l['name'])} · {e(l['towns'])}</p>
           <h1 class="display mt-3 text-5xl leading-[1.0] md:text-6xl">{e(l['name'])} seawall, pier and lake home services</h1>
           <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">{e(l['intro'])}</p>
-          <h2 class="mt-10 text-xs font-semibold uppercase tracking-[0.2em] text-lake">Local notes</h2>
+          <h2 class="mt-10 text-xs font-semibold uppercase tracking-[0.2em] text-copper">Local notes</h2>
           <ul class="mt-3 max-w-xl space-y-3 text-ink">{notes}</ul>
         </div>
         <div class="lg:col-span-5">
@@ -366,7 +366,7 @@ def build_contractors():
     body = f"""    <section class="mx-auto max-w-6xl px-4 pb-14 pt-12 md:pb-20 md:pt-20">
       <div class="grid items-start gap-12 lg:grid-cols-12">
         <div class="lg:col-span-7">
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-lake">For marine contractors, caretakers, cleaners and home-service pros</p>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-copper">For marine contractors, caretakers, cleaners and home-service pros</p>
           <h1 class="display mt-3 text-5xl leading-[1.0] md:text-6xl">Exclusive lakefront calls on your lakes. Nobody else gets them.</h1>
           <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">Homeowners on Wawasee, Syracuse, Tippecanoe, Webster, Dewart, the Barbee chain and the rest of the county's lakes find us when they need a seawall, a pier, a lift, a house opened or closed, a rental cleaned or a winter check. We send each request to one contractor only: the one who holds that lake and service.</p>
           <ul class="mt-8 max-w-xl space-y-4">
@@ -390,7 +390,7 @@ def build_contractors():
               <div><label class="mb-1 block text-sm font-medium" for="p-lakes">Lakes you cover</label><input id="p-lakes" name="lakes" class="field" placeholder="e.g. Wawasee, Syracuse"></div>
               <div><label class="mb-1 block text-sm font-medium" for="p-notes">Anything else</label><textarea id="p-notes" name="notes" rows="3" class="field" placeholder="Crew size, how many more jobs you can take this season"></textarea></div>
               <div class="hp" aria-hidden="true"><label for="p-hp">Company website</label><input id="p-hp" name="company_website" tabindex="-1" autocomplete="off"></div>
-              <div class="flex items-start gap-2 text-sm"><input id="p-consent" name="consent" type="checkbox" class="mt-1 h-4 w-4 accent-[#1E3A34]"><label for="p-consent" class="text-muted">OK to call or text me about partnering. Reply STOP to opt out.</label></div>
+              <div class="flex items-start gap-2 text-sm"><input id="p-consent" name="consent" type="checkbox" class="mt-1 h-4 w-4 accent-[#18222B]"><label for="p-consent" class="text-muted">OK to call or text me about partnering. Reply STOP to opt out.</label></div>
             </div>
             <button type="submit" data-idle="Check availability" class="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-lake px-6 py-3.5 font-semibold text-white hover:bg-lakedeep disabled:opacity-70"><span data-spinner class="spinner hidden" aria-hidden="true"></span><span data-label>Check availability</span></button>
             <p data-status class="mt-3 text-sm" role="status" aria-live="polite"></p>

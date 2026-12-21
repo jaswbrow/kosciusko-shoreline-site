@@ -1,27 +1,30 @@
-/* CedarTide semantic design tokens.
+/* CedarTide semantic design tokens · palette "Glacial Dusk" (mist stone, charcoal-navy, burnished copper).
    Components consume ONLY these custom properties; raw hex values live here and nowhere else.
-   Contrast checks (WCAG AA, normal text) against --surface-paper #F9F8F6:
-     --ink-primary 16.9:1 · --ink-secondary 9.6:1 · --ink-muted 5.6:1 · --accent-primary 11.2:1 · --accent-secondary 5.4:1
-   --ink-inverse on --surface-ink-band: 11.2:1 */
+   Contrast (WCAG) on --surface-paper #E6EAEC:
+     --ink-primary 13.3:1 · --ink-secondary 8.0:1 · --ink-muted 5.2:1 · --accent-secondary 5.2:1 (AA text)
+     --accent-copper 3.9:1: large display type and graphics only (AA-large)
+   On --surface-ink-band #18222B: --ink-inverse 13.3:1 · --accent-copper-on-dark 5.6:1 */
 :root {
   /* Surfaces */
-  --surface-paper: #F9F8F6;
+  --surface-paper: #E6EAEC;
   --surface-elevated: #FFFFFF;
-  --surface-water-tint: #EEF2EF;
-  --surface-ink-band: #1E3A34;
+  --surface-water-tint: #D9DFE2;
+  --surface-ink-band: #18222B;
 
   /* Ink */
-  --ink-primary: #0F172A;
-  --ink-secondary: #334155;
-  --ink-muted: #5A6270;
-  --ink-inverse: #F9F8F6;
+  --ink-primary: #18222B;
+  --ink-secondary: #3A4652;
+  --ink-muted: #56616C;
+  --ink-inverse: #E6EAEC;
 
   /* Borders & accents */
-  --rule-hairline: #E5E4DF;
-  --rule-strong: #C9C7BF;
-  --accent-primary: #1E3A34;
-  --accent-primary-press: #16302A;
-  --accent-secondary: #8A5A3B;   /* cedar */
+  --rule-hairline: #CDD3D7;
+  --rule-strong: #A9B2B8;
+  --accent-primary: #18222B;
+  --accent-primary-press: #0E151B;
+  --accent-secondary: #984A2E;        /* copper, text-safe */
+  --accent-copper: #B45A3C;           /* burnished copper, large type + graphics */
+  --accent-copper-on-dark: #D9825F;   /* copper on charcoal bands */
   --status-ready: #2F6B4F;
   --status-error: #A1271B;
 
