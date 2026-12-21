@@ -1,0 +1,62 @@
+/* CedarTide semantic design tokens.
+   Components consume ONLY these custom properties; raw hex values live here and nowhere else.
+   Contrast checks (WCAG AA, normal text) against --surface-paper #F9F8F6:
+     --ink-primary 16.9:1 · --ink-secondary 9.6:1 · --ink-muted 5.6:1 · --accent-primary 11.2:1 · --accent-secondary 5.4:1
+   --ink-inverse on --surface-ink-band: 11.2:1 */
+:root {
+  /* Surfaces */
+  --surface-paper: #F9F8F6;
+  --surface-elevated: #FFFFFF;
+  --surface-water-tint: #EEF2EF;
+  --surface-ink-band: #1E3A34;
+
+  /* Ink */
+  --ink-primary: #0F172A;
+  --ink-secondary: #334155;
+  --ink-muted: #5A6270;
+  --ink-inverse: #F9F8F6;
+
+  /* Borders & accents */
+  --rule-hairline: #E5E4DF;
+  --rule-strong: #C9C7BF;
+  --accent-primary: #1E3A34;
+  --accent-primary-press: #16302A;
+  --accent-secondary: #8A5A3B;   /* cedar */
+  --status-ready: #2F6B4F;
+  --status-error: #A1271B;
+
+  /* Radii & elevation */
+  --radius-none: 0;
+  --radius-control: 999px;
+  --radius-field: 6px;
+  --shadow-detent: inset 0 1px 0 rgba(255,255,255,.18), 0 1px 0 rgba(15,23,42,.10);
+  --shadow-detent-pressed: inset 0 2px 3px rgba(15,23,42,.22);
+
+  /* Type */
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --tracking-display: -0.025em;
+  --tracking-body: -0.011em;
+
+  /* Motion */
+  --ease-spring: cubic-bezier(.2, .9, .25, 1.12);
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --duration-micro: 140ms;
+  --duration-section: 720ms;
+
+  /* Focus */
+  --focus-ring: 0 0 0 2px var(--surface-paper), 0 0 0 4px var(--accent-primary);
+}
+
+/* Real spring curve where the browser supports linear() easing. */
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%,
+      1.067, 1.099 24.3%, 1.108 26%, 1.1, 1.077 30.6%, 1.008 38.1%, 0.983 42.6%, 0.977 45.9%,
+      0.984 51.6%, 1.002 63.5%, 1.004 69.7%, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-micro: 0ms; --duration-section: 0ms; }
+}
