@@ -1,4 +1,4 @@
-# Kosciusko Shoreline Pros
+# CedarTide
 
 Dual-season lakefront lead site for Kosciusko County, Indiana.
 

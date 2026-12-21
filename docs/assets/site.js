@@ -1,4 +1,4 @@
-/* Kosciusko Shoreline Pros — shared site script (no build step). */
+/* CedarTide — shared site script (no build step). */
 (() => {
   // ====== CONFIG: paste your Apps Script Web App URL (ends in /exec) ======
   const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwSbd7Tmp2YQKzGo_84AFdu_MRRFbO1x6HT5lU46lIs1y4NjlQoOM4MQvbUlDOzrT2C9g/exec';

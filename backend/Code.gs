@@ -1,5 +1,5 @@
 /**
- * Kosciusko Shoreline Pros — Lead Logger & Dual-Season Router (v2)
+ * CedarTide — Lead Logger & Dual-Season Router (v2)
  * Google Sheets + Apps Script. $0/mo. Replaces Make.com / Zapier.
  *
  * Sheet tabs:
@@ -23,7 +23,7 @@
 const SHEET_LEADS = 'Leads';
 const SHEET_PARTNERS = 'Partners';
 const ADMIN_EMAIL = 'your-email@domain.com';        // <-- CHANGE: gets unclaimed/review leads + alerts
-const BRAND = 'Kosciusko Shoreline Pros';
+const BRAND = 'CedarTide';
 const TZ = 'America/Indiana/Indianapolis';          // Kosciusko County is Eastern time
 const PHOTO_FOLDER_NAME = 'Kosciusko_Lead_Photos';  // Drive folder, auto-created on first run
 const PHOTO_LINK_SHARING = true;                    // "Anyone with the link can view", so partners can open it
@@ -101,7 +101,7 @@ function doPost(e) {
 
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const season = currentSeason_();
-    const leadId = 'KSP-' + Utilities.formatDate(new Date(), TZ, 'yyMMdd-HHmm') + '-' +
+    const leadId = 'CT-' + Utilities.formatDate(new Date(), TZ, 'yyMMdd-HHmm') + '-' +
                    Math.random().toString(36).slice(2, 5).toUpperCase();
 
     // --- Photo (optional). Form sends `photo`; `photos` array also accepted. ---
@@ -162,7 +162,7 @@ function handlePartnerApplication_(d) {
   if (MailApp.getRemainingDailyQuota() > 0) {
     MailApp.sendEmail({
       to: ADMIN_EMAIL, name: BRAND, replyTo: app.email || ADMIN_EMAIL,
-      subject: `New contractor application: ${app.company || app.name}`,
+      subject: `[${BRAND}] New contractor application: ${app.company || app.name}`,
       body: Object.keys(app).map(k => `${k}: ${app[k] || '-'}`).join('\n')
     });
   }
@@ -348,8 +348,8 @@ function sendLeadEmail_(lead, leadId, season, partner, photos) {
   }
 
   const subject = partner
-    ? `New Exclusive Lead [${lead.lakeLabel}]: ${lead.serviceLabel} (${leadId})`
-    : `UNCLAIMED Lead [${lead.lakeLabel || '?'}]: ${lead.serviceLabel || '?'} — Send Cold Outreach (${leadId})`;
+    ? `[${BRAND}] New Exclusive Lead [${lead.lakeLabel}]: ${lead.serviceLabel} (${leadId})`
+    : `[${BRAND}] UNCLAIMED Lead [${lead.lakeLabel || '?'}]: ${lead.serviceLabel || '?'} — Send Cold Outreach (${leadId})`;
 
   const body = [
     `New Lakefront Estimate Request (${season} Mode)`,
