@@ -1,4 +1,4 @@
-# Kosciusko Shoreline Pros: Setup (about 25 minutes, once)
+# CedarTide: Setup (about 25 minutes, once)
 
 Files:
 - The website now lives in `/site/` (see `/site-src/README.md`). The homepage is `site/index.html`.

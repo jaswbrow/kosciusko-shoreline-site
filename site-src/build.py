@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Builds the static pages for Kosciusko Shoreline Pros into ../site/.
+Builds the static pages for CedarTide into ../site/.
 Usage:  python3 build.py
 Only needed when you change content.py or the templates below. The homepage (site/index.html)
 is hand-edited and is NOT overwritten by this script.
@@ -39,7 +39,7 @@ HEAD_TW = """  <link rel="preconnect" href="https://fonts.googleapis.com">
   </style>
   <script src="/assets/site.js" defer></script>"""
 
-DISCLAIMER = ("Kosciusko Shoreline Pros is an independent local marketing and referral service. We are not a licensed "
+DISCLAIMER = ("CedarTide is an independent local marketing and referral service. We are not a licensed "
               "marine contractor, builder, snow-removal operator, plumber, cleaning company, property manager, or insurance provider. All project estimates, warranties, "
               "permits (including Indiana DNR shoreline/seawall permits), licensing, and work performed are solely between "
               "the homeowner and the independent service provider selected.")
@@ -358,7 +358,7 @@ def build_how_it_works():
           <p>We are an independent referral and marketing service. Providers pay us to receive requests. We do not perform work, hold contractor licenses, file permits, or guarantee any provider's pricing, schedule or workmanship.</p>
           <p>Please check any provider's insurance, references and written estimate before you hire them, just as you would with anyone else.</p>
           <p><a class="font-semibold text-lake underline underline-offset-4" href="/#quote">Start a request</a></p>""",
-          "/how-it-works/", "How Kosciusko Shoreline Pros matches lakefront homeowners with one vetted local provider, and what we do and don't do.")
+          "/how-it-works/", "How CedarTide matches lakefront homeowners with one vetted local provider, and what we do and don't do.")
 
 
 def build_contractors():
@@ -412,13 +412,13 @@ def build_legal():
       <h2>Photos</h2><p>Photos are stored in our Google Drive and shared with the provider through a view-only link and an email attachment.</p>
       <h2>How long we keep it</h2><p>We keep request records for billing and quality purposes and delete them on request.</p>
       <h2>Contact</h2><p>To see or delete your information, call {PHONE_DISPLAY}.</p>""",
-          "/privacy/", "How Kosciusko Shoreline Pros collects and uses homeowner request information.")
+          "/privacy/", "How CedarTide collects and uses homeowner request information.")
     prose(f"Terms of Use | {BRAND}", "Terms of use", f"""<p>Last updated {today}.</p>
       <h2>Referral service only</h2><p>{DISCLAIMER}</p>
       <h2>No guarantees</h2><p>We do not guarantee that a provider will be available, or any provider's price, schedule, licensing, insurance or workmanship. Planning ranges shown on this site are general ballparks, not quotes.</p>
       <h2>Your responsibility</h2><p>Check any provider's insurance, references and written estimate before you hire them. Any contract is between you and the provider.</p>
       <h2>Limitation of liability</h2><p>To the fullest extent allowed by law, {BRAND} is not liable for any work, damage, delay or dispute between a homeowner and a provider.</p>""",
-          "/terms/", "Terms of use for Kosciusko Shoreline Pros, an independent referral service.")
+          "/terms/", "Terms of use for CedarTide, an independent referral service.")
 
 
 def build_404():

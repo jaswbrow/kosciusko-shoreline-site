@@ -1,4 +1,4 @@
-# Kosciusko Shoreline Pros: website
+# CedarTide: website
 
 `/docs/` is the finished static site. Upload that whole folder to any static host. There's no build step to go live.
 

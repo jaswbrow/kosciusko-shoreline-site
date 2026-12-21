@@ -1,9 +1,9 @@
-"""Page content for Kosciusko Shoreline Pros. Edit text here, then run: python3 build.py"""
+"""Page content for CedarTide. Edit text here, then run: python3 build.py"""
 
 DOMAIN = "https://kosciuskoshoreline.com"
 PHONE_DISPLAY = "(574) 395-7859"   # CHANGE to your tracking number
 PHONE_TEL = "+15743957859"         # CHANGE (E.164)
-BRAND = "Kosciusko Shoreline Pros"
+BRAND = "CedarTide"
 
 # Form dropdown values must match the keys in Code.gs.
 FORM_SERVICES = {
