@@ -284,14 +284,14 @@ def build_service(s):
 # ---------------------------------------------------------------- LAKE PAGES
 def build_lake(l):
     path = f"/lakes/{l['slug']}/"
-    def svc_cards(season):
+    def svc_cards(group):
         return "".join(f"""
-            <a href="/{s['slug']}/" class="group rounded-2xl border border-hairline bg-white p-5 hover:border-lake"><p class="display text-2xl group-hover:text-lake">{e(s['nav'].capitalize())}</p><p class="mt-1 text-sm text-muted">{e(l['short'])} {e(s['nav'].lower())} →</p></a>""" for s in SERVICES if s["season"] == season)
+            <a href="/{s['slug']}/" class="group rounded-2xl border border-hairline bg-white p-5 hover:border-lake"><p class="display text-2xl group-hover:text-lake">{e(s['nav'].capitalize())}</p><p class="mt-1 text-sm text-muted">{e(l['short'])} {e(s['nav'].lower())} →</p></a>""" for s in SERVICES if s["group"] == group)
     notes = "".join(f'<li class="flex gap-3"><span class="text-lake" aria-hidden="true">—</span><span>{e(n)}</span></li>' for n in l["notes"])
     others = "".join(f'<li><a class="inline-block rounded-full border border-hairline bg-white px-4 py-2 text-sm hover:border-lake hover:text-lake" href="/lakes/{o["slug"]}/">{e(o["name"])}</a></li>' for o in LAKES if o is not l)
     faqs = [
         (f"Who will call me about work on {l['name']}?",
-         f"One independent local provider who already works on {l['name']} and covers the service you picked. Your request is not shared with a list of contractors."),
+         f"One independent local provider who covers {l['name']} and the service you picked. Your request is not shared with a list of contractors."),
         (f"Do I need a DNR permit for a seawall on {l['name']}?",
          f"Most seawall replacements and stone work on {l['name']} need an Indiana DNR permit or must fit a general license, because it is a public freshwater lake. Your provider normally handles the paperwork. We do not file permits or give legal advice."),
     ]
@@ -313,11 +313,11 @@ def build_lake(l):
 
     <section class="mx-auto max-w-6xl px-4 pb-14">
       <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
-        <div><h2 class="display text-4xl leading-none">Summer shoreline work</h2><div class="mt-5 grid gap-3">{svc_cards("summer")}
+        <div><h2 class="display text-4xl leading-none">Seawalls, piers and lifts</h2><div class="mt-5 grid gap-3">{svc_cards("lead")}
         </div></div>
-        <div><h2 class="display text-4xl leading-none">Winter protection</h2><div class="mt-5 grid gap-3">{svc_cards("winter")}
+        <div><h2 class="display text-4xl leading-none">Opening, closing and winter checks</h2><div class="mt-5 grid gap-3">{svc_cards("care")}
         </div></div>
-        <div><h2 class="display text-4xl leading-none">Lake home care</h2><div class="mt-5 grid gap-3">{svc_cards("year")}
+        <div><h2 class="display text-4xl leading-none">Also available</h2><div class="mt-5 grid gap-3">{svc_cards("more")}
         </div></div>
       </div>
       <h2 class="display mt-14 text-2xl">Other lakes we cover</h2>
@@ -333,7 +333,7 @@ def build_lake(l):
         crumbs_schema([("Home", "/"), (l["name"], path)]),
     ]
     page(path, f"{l['name']} Seawall, Pier & Lake Home Services | {BRAND}",
-         f"Seawall repair, piers, boat lifts, house opening and closing, rental cleaning, winterization and home watch on {l['name']}. Get matched with one vetted local pro. Free photo estimate.",
+         f"Seawall refacing and repair, new piers and boat lifts, house opening and closing, and winter checks on {l['name']}. One local pro per request. Free photo estimate.",
          body, schema)
 
 
@@ -348,7 +348,7 @@ def prose(title, h1, inner, path, meta, noindex=False):
 
 def build_how_it_works():
     prose(f"How It Works | {BRAND}", "How it works",
-          f"""<p>{BRAND} connects lakefront homeowners in Kosciusko County with one vetted, independent local provider for the work they need: seawalls, piers, boat lifts, winterization, snow removal, home watch, house opening and closing, rental cleaning and other lake home care.</p>
+          f"""<p>{BRAND} connects lakefront homeowners in Kosciusko County with one independent local provider for the work they need: seawalls, piers, boat lifts, house opening and closing, winter checks, sewer hookups and other lake home care.</p>
           <h2>For homeowners</h2>
           <p><strong>1. Tell us what you need.</strong> Pick your lake and service, add a photo if you have one, and send it. Or call {PHONE_DISPLAY}.</p>
           <p><strong>2. One provider gets it.</strong> We send your request to a single local provider who covers your lake and that service. We never sell your number to a list.</p>
@@ -357,7 +357,7 @@ def build_how_it_works():
           <p>We are an independent referral and marketing service. Providers pay us to receive requests. We do not perform work, hold contractor licenses, file permits, or guarantee any provider's pricing, schedule or workmanship.</p>
           <p>Please check any provider's insurance, references and written estimate before you hire them, just as you would with anyone else.</p>
           <p><a class="font-semibold text-lake underline underline-offset-4" href="/#quote">Start a request</a></p>""",
-          "/how-it-works/", "How CedarTide matches lakefront homeowners with one vetted local provider, and what we do and don't do.")
+          "/how-it-works/", "How CedarTide matches lakefront homeowners with one independent local provider, and what we do and don't do.")
 
 
 def build_contractors():
@@ -370,7 +370,7 @@ def build_contractors():
           <ul class="mt-8 max-w-xl space-y-4">
             <li class="rounded-2xl border border-hairline bg-white p-5"><p class="font-medium">Pre-qualified calls and photo quotes</p><p class="mt-1 text-sm text-muted">Lake, service, notes and a photo arrive by email (and text, if you want) before you call back.</p></li>
             <li class="rounded-2xl border border-hairline bg-white p-5"><p class="font-medium">Exclusive by lake and service</p><p class="mt-1 text-sm text-muted">One contractor per territory. No bidding against four other crews for the same homeowner.</p></li>
-            <li class="rounded-2xl border border-hairline bg-white p-5"><p class="font-medium">Both seasons</p><p class="mt-1 text-sm text-muted">Seawall, pier and lift work in summer. Shrink-wrap, storage, snow and home watch in winter. House opening and closing, rental cleaning, hot tub, septic and pest work all year.</p></li>
+            <li class="rounded-2xl border border-hairline bg-white p-5"><p class="font-medium">Both seasons</p><p class="mt-1 text-sm text-muted">Seawall, pier and lift work in summer. Winter checks, boat storage and snow in winter. House opening and closing, sewer hookups, septic and other home care all year.</p></li>
             <li class="rounded-2xl border border-hairline bg-white p-5"><p class="font-medium">Simple terms</p><p class="mt-1 text-sm text-muted">Flat monthly territory fee or pay per lead. Month to month. Ask what's open on your lake.</p></li>
           </ul>
         </div>
@@ -403,7 +403,7 @@ def build_contractors():
 
 
 def build_legal():
-    today = datetime.date.today().strftime("%B %-d, %Y")
+    today = "December 21, 2026"  # change only when the policy text changes
     prose(f"Privacy Policy | {BRAND}", "Privacy policy", f"""<p>Last updated {today}.</p>
       <h2>What we collect</h2><p>When you send a request we collect your name, phone number, email, lake, the service you need, your notes, any photo you upload, and the page you sent it from. When you call our 574 number, the call may be recorded.</p>
       <h2>How we use it</h2><p>We send your request to one independent local provider so they can contact you about the work. We may contact you ourselves to confirm details or follow up. We do not sell your information to lists or to multiple contractors.</p>

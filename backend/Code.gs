@@ -48,7 +48,7 @@ const SERVICES = {
   'open-close':      { label: 'Lake House Opening / Closing',   aliases: ['opening', 'closing', 'open close', 'opening closing', 'house opening', 'house closing', 'lake house opening closing', 'plumbing winterization', 'house winterization'] },
   'rental-cleaning': { label: 'Vacation Rental Cleaning',       aliases: ['cleaning', 'turnover', 'turnover cleaning', 'rental cleaning', 'airbnb cleaning', 'vacation rental cleaning', 'house cleaning'] },
   'hot-tub':         { label: 'Hot Tub Service',                aliases: ['hot tub', 'hot tubs', 'spa', 'spa service', 'hot tub service'] },
-  'septic':          { label: 'Septic Pumping / Inspection',    aliases: ['septic', 'septic pumping', 'septic inspection', 'septic service'] },
+  'septic':          { label: 'Sewer Hookup / Septic',          aliases: ['septic', 'sewer', 'sewer hookup', 'sewer connection', 'septic tank closing', 'septic pumping', 'septic inspection', 'septic service'] },
   'pest-control':    { label: 'Pest Control',                   aliases: ['pest', 'pests', 'pest control', 'exterminator'] }
 };
 
