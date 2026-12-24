@@ -17,10 +17,10 @@
   /** @typedef {{ id: string, label: string, note: string, low: number, high: number, visits: number, service: string, season: string }} Scope */
   /** @type {Scope[]} `service` is the lead-router key the request is filed under. */
   const SCOPES = [
-    { id: 'dock',   label: 'Dock & Lift Service',      note: 'Spring put-in, fall pull, mid-season check', low: 900, high: 1800, visits: 3, service: 'pier-dock',     season: 'spring' },
-    { id: 'craft',  label: 'Boat/Craft Winterization', note: 'Winterize, wrap, spring de-winterize',        low: 450, high: 1100, visits: 2, service: 'winterization', season: 'fall' },
     { id: 'arrive', label: 'Arrival & Departure Prep', note: 'House opening and closing',                   low: 400, high: 900,  visits: 2, service: 'open-close',    season: 'spring' },
-    { id: 'storm',  label: 'Storm & Ice Checks',       note: 'After freezes, outages and ice storms',       low: 270, high: 450,  visits: 6, service: 'home-watch',    season: 'winter' }
+    { id: 'storm',  label: 'Storm & Ice Checks',       note: 'After freezes, outages and ice storms',       low: 270, high: 450,  visits: 6, service: 'home-watch',    season: 'winter' },
+    { id: 'craft',  label: 'Boat/Craft Winterization', note: 'Winterize, wrap, spring de-winterize',        low: 450, high: 1100, visits: 2, service: 'winterization', season: 'fall' },
+    { id: 'dock',   label: 'Dock & Lift Service',      note: 'Put-in, pull, mid-season check. Ask early, space is limited', low: 900, high: 1800, visits: 3, service: 'pier-dock',     season: 'spring' }
   ];
 
   /** @typedef {{ id: string, label: string, note: string, visits: number, low: number, high: number }} Cadence */
@@ -39,7 +39,7 @@
     { id: 'dispatch', label: 'Emergency Dispatch',       note: 'Priority call-out retainer',      low: 150, high: 350 }
   ];
 
-  const DEFAULTS = { tier: 'lakehouse', scopes: ['dock', 'arrive', 'storm'], cadence: 'milestones', addons: ['hvac'], view: 'annual' };
+  const DEFAULTS = { tier: 'lakehouse', scopes: ['arrive', 'storm'], cadence: 'milestones', addons: ['hvac'], view: 'annual' };
 
   // ======================= ESTIMATOR LOGIC (pure) =======================
   /**
